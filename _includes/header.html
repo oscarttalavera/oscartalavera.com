@@ -9,7 +9,6 @@
     <div class="hidden md:flex items-center gap-8">
       <a class="nav-link" href="/#citations">Ideas</a>
       <a class="nav-link" href="/textos"{% if path == '/textos' or page.layout == 'post' %} aria-current="page"{% endif %}>Textos</a>
-      <a class="nav-link" href="/coleccion"{% if path contains '/coleccion' %} aria-current="page"{% endif %}>Colección</a>
       <a class="nav-link" href="/recetas"{% if path contains '/recetas' %} aria-current="page"{% endif %}>Recetario</a>
     </div>
 
@@ -26,7 +25,6 @@
     <div class="py-2">
       <a class="mobile-link" href="/#citations">Ideas</a>
       <a class="mobile-link" href="/textos"{% if path == '/textos' or page.layout == 'post' %} aria-current="page"{% endif %}>Textos</a>
-      <a class="mobile-link" href="/coleccion"{% if path contains '/coleccion' %} aria-current="page"{% endif %}>Colección</a>
       <a class="mobile-link" href="/recetas"{% if path contains '/recetas' %} aria-current="page"{% endif %}>Recetario</a>
     </div>
   </div>

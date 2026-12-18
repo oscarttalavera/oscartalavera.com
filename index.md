@@ -408,6 +408,22 @@ title: Inicio
             Visitar BuenVeneno <span class="material-symbols-outlined">arrow_forward</span>
         </a>
     </div>
+
+    <!-- Arisco -->
+    <div class="flex flex-col gap-8 h-full">
+        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none text-black">Arisco</h2>
+        <p class="text-lg leading-relaxed text-zinc-700">
+            Equipo para cocinar al aire libre, con raíces en Chihuahua y el norte de México. Piezas de acero pensadas para el fuego directo, la leña y el carbón.
+        </p>
+        <ul class="space-y-4 text-sm font-bold uppercase tracking-widest pl-0 ml-0 list-none">
+            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-black rounded-full"></span> Cocina Outdoor</li>
+            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-black rounded-full"></span> Fuego Directo y Leña</li>
+            <li class="flex items-center gap-3"><span class="w-2 h-2 bg-black rounded-full"></span> Hecho en Chihuahua</li>
+        </ul>
+        <a href="https://arisco.buenveneno.mx/" target="_blank" class="bg-black text-white px-10 py-5 self-start font-black uppercase tracking-widest hover:bg-zinc-800 transition-colors flex items-center gap-4 mt-auto">
+            Visitar Arisco <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+    </div>
 </div>
 </section>
 

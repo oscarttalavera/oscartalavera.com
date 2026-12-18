@@ -15,7 +15,7 @@ collections:
     output: true
     permalink: /recetas/:title/
   coches:
-    output: true
+    output: false  # Colección oculta temporalmente
     permalink: /coleccion/:title/
 
 # Configuración por defecto para recetas

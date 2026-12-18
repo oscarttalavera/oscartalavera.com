@@ -2,6 +2,7 @@
 layout: custom
 title: Mi Colección de Autos
 permalink: /coleccion
+published: false  # Oculta hasta tener una mejor forma de administrar la colección
 ---
 
 <!-- Hero -->
