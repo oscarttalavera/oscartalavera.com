@@ -10,6 +10,7 @@
       <a class="nav-link" href="/#citations">Ideas</a>
       <a class="nav-link" href="/textos"{% if path == '/textos' or page.layout == 'post' %} aria-current="page"{% endif %}>Textos</a>
       <a class="nav-link" href="/recetas"{% if path contains '/recetas' %} aria-current="page"{% endif %}>Recetario</a>
+      <a class="nav-link" href="/laboratorio"{% if path contains '/laboratorio' %} aria-current="page"{% endif %}>Laboratorio</a>
     </div>
 
     <!-- Mobile hamburger button -->
@@ -26,6 +27,7 @@
       <a class="mobile-link" href="/#citations">Ideas</a>
       <a class="mobile-link" href="/textos"{% if path == '/textos' or page.layout == 'post' %} aria-current="page"{% endif %}>Textos</a>
       <a class="mobile-link" href="/recetas"{% if path contains '/recetas' %} aria-current="page"{% endif %}>Recetario</a>
+      <a class="mobile-link" href="/laboratorio"{% if path contains '/laboratorio' %} aria-current="page"{% endif %}>Laboratorio</a>
     </div>
   </div>
 </nav>

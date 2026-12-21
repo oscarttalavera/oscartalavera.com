@@ -1,0 +1,30 @@
+# Proyectos del Laboratorio (/laboratorio)
+#
+# Cada entrada es una tarjeta en la página. Campos:
+#   titulo:      nombre del proyecto
+#   descripcion: una o dos frases
+#   tipo:        mapa, guía, herramienta, colección… (sirve para los filtros)
+#   estado:      idea | en desarrollo | listo | pausado
+#   url:         (opcional) enlace al proyecto; sin url la tarjeta no es clicable
+#   externo:     (opcional) true si la url sale del sitio
+#   icono:       (opcional) nombre de un Material Symbol, p. ej. "public"
+#
+# El orden de la lista es el orden en que aparecen.
+
+- titulo: Mapa de peleadores UFC
+  descripcion: Un mapa del mundo interactivo con cada peleador de UFC en su ciudad de origen. Para explorar por país, división o récord.
+  tipo: mapa
+  estado: idea
+  icono: public
+
+- titulo: Guía del MCU
+  descripcion: Guía interactiva completa del Universo Cinematográfico de Marvel. Películas y series por fase, orden cronológico y de estreno, y cómo se conectan.
+  tipo: guía
+  estado: idea
+  icono: movie
+
+- titulo: Colección Hot Wheels
+  descripcion: Modelos a escala con historia. Vuelve en cuanto tenga una mejor forma de administrar la colección.
+  tipo: colección
+  estado: pausado
+  icono: directions_car

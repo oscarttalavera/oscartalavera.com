@@ -17,6 +17,7 @@ El sitio está construido estáticamente utilizando:
 * `_posts/`: Entradas del blog (Textos).
 * `_recetas/`: Colección personalizada para el recetario.
 * `_coches/`: Colección personalizada para la sección de autos.
+* `_data/laboratorio.yml`: Lista de proyectos de la página Laboratorio (`/laboratorio`).
 * `assets/`: Recursos estáticos (CSS, JS, Imágenes, Fuentes).
 * `_layouts/`: Plantillas HTML (default, post, recipe, car).
 * `_includes/`: Fragmentos reutilizables (header, footer, meta tags).
@@ -47,7 +48,7 @@ Los estilos principales se encuentran modularizados en `assets/css/`:
 * `style.css`: Estilos globales (tokens, menú, accesibilidad, contenedor de páginas de lectura).
 * `post.css`, `recipe.css`, `collection.css`: Estilos específicos por layout (`post`, `recipe` y `car`).
 
-El maquetado de las páginas de listado (inicio, textos, recetario, colección) usa Tailwind por CDN directamente en cada `.md`.
+El maquetado de las páginas de listado (inicio, textos, recetario, laboratorio, colección) usa Tailwind por CDN directamente en cada `.md`.
 
 ## 📄 Licencia
 
