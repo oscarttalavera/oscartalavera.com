@@ -1,0 +1,260 @@
+---
+layout: custom
+title: Guía del MCU
+description: Guía interactiva del Universo Cinematográfico de Marvel en orden de estreno o cronológico, con filtros, conexiones entre títulos y registro de lo visto.
+permalink: /laboratorio/guia-mcu/
+---
+
+<section class="pt-36 md:pt-40 pb-20 md:pb-32 px-6 lg:px-24" id="mcu-guia">
+  <a href="/laboratorio" class="mcu-back inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-500 hover:text-white transition-colors mb-10">
+    <span class="material-symbols-outlined text-base" aria-hidden="true">west</span> Laboratorio
+  </a>
+
+  <!-- Hero -->
+  <div class="flex flex-col md:flex-row justify-between md:items-end mb-12 md:mb-16 gap-6">
+    <div>
+      <span class="text-[10px] uppercase tracking-[0.5em] text-white/40 block mb-4 italic">Laboratorio · Guía interactiva</span>
+      <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter">Guía del MCU</h1>
+    </div>
+    <div class="max-w-xs">
+      <p class="text-zinc-500 text-sm uppercase tracking-widest leading-loose">
+        Todo el Universo Cinematográfico de Marvel, en orden de estreno o cronológico. Marca lo que ya viste.
+      </p>
+      <p class="text-[10px] uppercase tracking-[0.3em] text-white/40 mt-4">Datos al <span id="mcu-corte">—</span></p>
+    </div>
+  </div>
+
+  <!-- Progreso -->
+  <div class="border border-white/10 p-6 md:p-8 mb-12" id="mcu-progreso" aria-live="polite">
+    <div class="flex flex-wrap justify-between items-end gap-4 mb-5">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-500 block mb-2">Vistos</span>
+        <span class="text-4xl md:text-5xl font-black tracking-tighter"><span id="mcu-vistos">0</span><span class="text-white/30"> / <span id="mcu-total">0</span></span></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-500" id="mcu-pct">0%</span>
+        <button type="button" class="mcu-link-btn" id="mcu-reset" hidden>Borrar registro</button>
+      </div>
+    </div>
+    <div class="mcu-barra" id="mcu-barra" aria-hidden="true"></div>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4" id="mcu-barra-leyenda"></div>
+  </div>
+
+  <!-- Controles -->
+  <div class="space-y-6 mb-12" id="mcu-controles">
+    <div class="mcu-control">
+      <span class="mcu-label" id="lbl-orden">Orden</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-labelledby="lbl-orden" id="mcu-orden">
+        <button type="button" class="mcu-btn" data-orden="estreno">Estreno</button>
+        <button type="button" class="mcu-btn" data-orden="crono">Cronológico</button>
+      </div>
+    </div>
+    <div class="mcu-control">
+      <span class="mcu-label" id="lbl-fase">Fase</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-labelledby="lbl-fase" id="mcu-fases"></div>
+    </div>
+    <div class="mcu-control">
+      <span class="mcu-label" id="lbl-tipo">Tipo</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-labelledby="lbl-tipo" id="mcu-tipos"></div>
+    </div>
+    <div class="mcu-control">
+      <label class="mcu-label" for="mcu-personaje">Personaje</label>
+      <div class="flex flex-wrap gap-2 items-center">
+        <select id="mcu-personaje" class="mcu-select">
+          <option value="">Todos los personajes</option>
+        </select>
+      </div>
+    </div>
+    <div class="mcu-control">
+      <span class="mcu-label" id="lbl-estado">Mostrar</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-labelledby="lbl-estado" id="mcu-estado">
+        <button type="button" class="mcu-btn" data-estado="todos">Todo</button>
+        <button type="button" class="mcu-btn" data-estado="pendientes">Pendientes</button>
+        <button type="button" class="mcu-btn" data-estado="vistos">Vistos</button>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+      <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-500" id="mcu-resultado" aria-live="polite"></span>
+      <button type="button" class="mcu-link-btn" id="mcu-limpiar" hidden>Quitar filtros</button>
+    </div>
+  </div>
+
+  <!-- Lista -->
+  <div id="mcu-lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-0">
+    <p class="col-span-full border border-white/10 p-16 text-center text-zinc-500 uppercase tracking-widest text-sm" id="mcu-cargando">Cargando…</p>
+  </div>
+
+  <p class="text-[10px] uppercase tracking-[0.25em] leading-loose text-white/30 mt-12 max-w-3xl" id="mcu-nota"></p>
+  <p class="text-[10px] uppercase tracking-[0.25em] leading-loose text-white/30 mt-4 max-w-3xl">
+    Proyecto personal sin relación con Marvel Studios ni Disney. Los nombres pertenecen a sus dueños.
+  </p>
+</section>
+
+<!-- Ficha de detalle -->
+<dialog id="mcu-ficha" class="mcu-ficha" aria-labelledby="ficha-titulo">
+  <div class="mcu-ficha-inner">
+    <div class="mcu-ficha-banda" id="ficha-banda">
+      <div class="flex justify-between items-start gap-4">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-bold" id="ficha-kicker"></span>
+        <button type="button" class="mcu-cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <span class="mcu-ficha-num" id="ficha-num" aria-hidden="true"></span>
+    </div>
+    <div class="p-6 md:p-10">
+      <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none mb-3" id="ficha-titulo"></h2>
+      <p class="text-zinc-500 text-sm italic mb-8" id="ficha-original"></p>
+
+      <button type="button" class="mcu-visto-grande mb-8" id="ficha-visto" aria-pressed="false">
+        <span class="mcu-check" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+        <span id="ficha-visto-txt">Marcar como visto</span>
+      </button>
+
+      <dl class="grid grid-cols-2 gap-px bg-white/10 border border-white/10 mb-8" id="ficha-datos"></dl>
+
+      <p class="text-zinc-300 font-light leading-relaxed mb-10" id="ficha-sinopsis"></p>
+
+      <h3 class="mcu-label mb-4">Personajes</h3>
+      <div class="flex flex-wrap gap-2 mb-10" id="ficha-personajes"></div>
+
+      <div id="ficha-conexiones-wrap">
+        <h3 class="mcu-label mb-4">Conexiones</h3>
+        <ul class="border-t border-white/10 mb-10" id="ficha-conexiones"></ul>
+      </div>
+
+      <div id="ficha-refs-wrap">
+        <h3 class="mcu-label mb-4">También conecta con esta</h3>
+        <ul class="border-t border-white/10 mb-10" id="ficha-refs"></ul>
+      </div>
+
+      <div class="grid grid-cols-2 gap-0 border border-white/10">
+        <button type="button" class="mcu-nav-btn" id="ficha-prev"><span class="material-symbols-outlined text-base" aria-hidden="true">west</span><span class="truncate" id="ficha-prev-txt">Anterior</span></button>
+        <button type="button" class="mcu-nav-btn justify-end border-l border-white/10" id="ficha-next"><span class="truncate" id="ficha-next-txt">Siguiente</span><span class="material-symbols-outlined text-base" aria-hidden="true">east</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+#mcu-guia {
+  --f1: #b91c1c; --f2: #c2410c; --f3: #a16207;
+  --f4: #15803d; --f5: #1d4ed8; --f6: #7e22ce;
+}
+.mcu-ficha { --f1: #b91c1c; --f2: #c2410c; --f3: #a16207; --f4: #15803d; --f5: #1d4ed8; --f6: #7e22ce; }
+
+.mcu-control { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 768px) { .mcu-control { grid-template-columns: 9rem 1fr; align-items: center; } }
+.mcu-label {
+  display: block;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #71717a;
+}
+
+.mcu-btn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #a1a1aa;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.mcu-btn .count { opacity: 0.5; }
+.mcu-btn:hover { border-color: #fff; color: #fff; }
+.mcu-btn[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+.mcu-btn .dot { width: 8px; height: 8px; display: inline-block; }
+
+.mcu-select {
+  background: #000; color: #f4f4f5;
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 0;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.6rem 2.5rem 0.6rem 1rem; min-width: 16rem; max-width: 100%;
+}
+.mcu-select:focus { border-color: #fff; box-shadow: none; outline: none; }
+.mcu-select.activo { border-color: #fff; background-color: #fff; color: #000; }
+
+.mcu-link-btn {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+  color: #a1a1aa; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,0.3);
+}
+.mcu-link-btn:hover { color: #fff; text-decoration-color: #fff; }
+.mcu-link-btn[hidden] { display: none; }
+
+/* Barra de progreso por fase */
+.mcu-barra { display: flex; height: 10px; gap: 2px; }
+.mcu-barra-seg { position: relative; background: rgba(255,255,255,0.08); }
+.mcu-barra-seg > span { position: absolute; inset: 0 auto 0 0; transition: width 0.4s ease; }
+.mcu-leyenda { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #71717a; display: inline-flex; align-items: center; gap: 0.5rem; }
+.mcu-leyenda i { width: 8px; height: 8px; display: inline-block; }
+
+/* Encabezados de grupo */
+.mcu-grupo { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1rem; padding: 3rem 0 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: -1px; }
+.mcu-grupo:first-child { padding-top: 0; }
+.mcu-grupo h2 { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; }
+.mcu-grupo span { font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #71717a; }
+.mcu-grupo i { width: 12px; height: 12px; display: inline-block; align-self: center; flex: none; }
+
+/* Tarjetas */
+.mcu-card { position: relative; border: 1px solid rgba(255,255,255,0.1); margin: -1px 0 0 -1px; display: flex; flex-direction: column; transition: background 0.3s ease, color 0.3s ease; }
+.mcu-card:hover { background: #fff; color: #000; }
+.mcu-card-bloque { height: 7rem; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; }
+.mcu-card-num { font-size: 3.5rem; font-weight: 900; line-height: 0.85; letter-spacing: -0.05em; }
+.mcu-card-anio { font-size: 10px; font-weight: 700; letter-spacing: 0.25em; }
+.mcu-card-cuerpo { padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.mcu-card-meta { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #71717a; margin-bottom: 0.75rem; padding-right: 2.75rem; }
+.mcu-card:hover .mcu-card-meta, .mcu-card:hover .mcu-card-orig { color: #52525b; }
+.mcu-card-titulo { font-size: 1.125rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.35rem; }
+.mcu-card:hover .mcu-card-titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.mcu-card-orig { font-size: 0.75rem; color: #71717a; font-style: italic; }
+.mcu-card-amb { margin-top: auto; padding-top: 1rem; font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a1a1aa; }
+.mcu-card:hover .mcu-card-amb { color: #3f3f46; }
+.mcu-card-abrir { position: absolute; inset: 0; z-index: 1; }
+.mcu-card.visto .mcu-card-bloque { filter: grayscale(1) brightness(0.45); }
+.mcu-card.visto .mcu-card-titulo, .mcu-card.visto .mcu-card-num { opacity: 0.55; }
+.mcu-card.visto:hover .mcu-card-titulo { opacity: 1; }
+
+/* Casilla de visto */
+.mcu-card-visto { position: absolute; z-index: 2; right: 1rem; top: calc(7rem + 1rem); padding: 0.25rem; }
+.mcu-check { width: 22px; height: 22px; border: 1px solid rgba(255,255,255,0.35); display: inline-flex; align-items: center; justify-content: center; flex: none; transition: background 0.2s ease, border-color 0.2s ease; }
+.mcu-check .material-symbols-outlined { font-size: 18px; opacity: 0; color: #000; font-weight: 700; }
+.mcu-card:hover .mcu-check { border-color: rgba(0,0,0,0.35); }
+.mcu-card-visto:hover .mcu-check { border-color: currentColor; }
+[aria-pressed="true"] > .mcu-check { background: #fff; border-color: #fff; }
+[aria-pressed="true"] > .mcu-check .material-symbols-outlined { opacity: 1; }
+.mcu-card:hover [aria-pressed="true"] > .mcu-check { background: #000; border-color: #000; }
+.mcu-card:hover [aria-pressed="true"] > .mcu-check .material-symbols-outlined { color: #fff; }
+
+.mcu-vacio { grid-column: 1 / -1; border: 1px solid rgba(255,255,255,0.1); padding: 4rem 1.5rem; text-align: center; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: #71717a; }
+
+/* Ficha */
+.mcu-ficha { background: #000; color: #f4f4f5; border: 1px solid rgba(255,255,255,0.2); padding: 0; width: min(44rem, 100vw); max-width: 100vw; max-height: 100dvh; margin: auto; overscroll-behavior: contain; }
+.mcu-ficha::backdrop { background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); }
+@media (max-width: 639px) { .mcu-ficha { width: 100vw; height: 100dvh; border: 0; } }
+.mcu-ficha-banda { padding: 1.25rem 1.5rem 1rem; color: #fff; min-height: 10rem; display: flex; flex-direction: column; justify-content: space-between; }
+@media (min-width: 768px) { .mcu-ficha-banda { padding: 1.5rem 2.5rem 1.25rem; } }
+.mcu-ficha-num { font-size: 5rem; font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; }
+.mcu-cerrar { width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.5); margin: -0.25rem -0.25rem 0 0; }
+.mcu-cerrar:hover { background: #fff; color: #000; }
+#ficha-datos > div { background: #000; padding: 1rem 1.25rem; }
+#ficha-datos dt { font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #71717a; margin-bottom: 0.35rem; }
+#ficha-datos dd { font-size: 0.875rem; font-weight: 500; }
+.mcu-chip { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.15); padding: 0.4rem 0.75rem; color: #a1a1aa; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.mcu-chip:hover { border-color: #fff; color: #fff; }
+.mcu-chip.activo { background: #fff; color: #000; border-color: #fff; }
+.mcu-conexion { width: 100%; text-align: left; display: grid; grid-template-columns: 10px 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.mcu-conexion i { width: 10px; height: 10px; display: block; }
+.mcu-conexion strong { display: block; font-weight: 700; font-size: 0.95rem; }
+.mcu-conexion small { display: block; color: #71717a; font-size: 0.8rem; margin-top: 0.15rem; }
+.mcu-conexion .material-symbols-outlined { color: #52525b; font-size: 18px; }
+.mcu-conexion:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.mcu-conexion:hover .material-symbols-outlined { color: #fff; }
+.mcu-conexion .visto-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #52525b; margin-left: 0.5rem; }
+.mcu-visto-grande { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.15); padding: 0.75rem 1rem; }
+.mcu-visto-grande:hover { border-color: #fff; }
+.mcu-visto-grande[aria-pressed="true"] { border-color: #fff; }
+.mcu-nav-btn { display: flex; align-items: center; gap: 0.5rem; padding: 1rem 1.25rem; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a1a1aa; min-width: 0; }
+.mcu-nav-btn:hover:not(:disabled) { background: #fff; color: #000; }
+.mcu-nav-btn:disabled { opacity: 0.25; cursor: default; }
+body.mcu-modal-abierto { overflow: hidden; }
+</style>
+
+<script src="/assets/js/guia-mcu.js?v={{ site.time | date: '%s' }}" defer></script>

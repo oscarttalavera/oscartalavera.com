@@ -1,0 +1,1997 @@
+{
+ "corte": "2026-12-21",
+ "nota": "Incluye películas, series, especiales y animación de Marvel Studios dentro de la continuidad del MCU. El orden cronológico es aproximado y sigue la línea temporal oficial; las historias de otros universos se ubican junto a las que las conectan.",
+ "fases": {
+  "1": "Fase 1",
+  "2": "Fase 2",
+  "3": "Fase 3",
+  "4": "Fase 4",
+  "5": "Fase 5",
+  "6": "Fase 6"
+ },
+ "sagas": {
+  "infinito": "Saga del Infinito",
+  "multiverso": "Saga del Multiverso"
+ },
+ "tipos": {
+  "pelicula": "Película",
+  "serie": "Serie",
+  "animacion": "Animación",
+  "especial": "Especial"
+ },
+ "personajes": {
+  "iron-man": "Tony Stark / Iron Man",
+  "cap": "Steve Rogers / Capitán América",
+  "thor": "Thor",
+  "hulk": "Bruce Banner / Hulk",
+  "natasha": "Natasha Romanoff / Black Widow",
+  "clint": "Clint Barton / Ojo de Halcón",
+  "fury": "Nick Fury",
+  "loki": "Loki",
+  "rhodey": "James Rhodes / War Machine",
+  "bucky": "Bucky Barnes",
+  "sam": "Sam Wilson / Falcon",
+  "wanda": "Wanda Maximoff",
+  "vision": "Visión",
+  "peter": "Peter Parker / Spider-Man",
+  "strange": "Stephen Strange",
+  "tchalla": "T'Challa / Pantera Negra",
+  "shuri": "Shuri",
+  "scott": "Scott Lang / Ant-Man",
+  "hope": "Hope van Dyne / Avispa",
+  "hank": "Hank Pym",
+  "janet": "Janet van Dyne",
+  "carol": "Carol Danvers / Capitana Marvel",
+  "quill": "Peter Quill / Star-Lord",
+  "gamora": "Gamora",
+  "rocket": "Rocket",
+  "groot": "Groot",
+  "drax": "Drax",
+  "nebula": "Nebula",
+  "mantis": "Mantis",
+  "thanos": "Thanos",
+  "okoye": "Okoye",
+  "valkyrie": "Valquiria",
+  "wong": "Wong",
+  "kate": "Kate Bishop",
+  "yelena": "Yelena Belova",
+  "monica": "Monica Rambeau",
+  "kamala": "Kamala Khan / Ms. Marvel",
+  "jen": "Jennifer Walters / She-Hulk",
+  "marc": "Marc Spector / Moon Knight",
+  "shang-chi": "Shang-Chi",
+  "eternos": "Los Eternos",
+  "kang": "Kang / Aquel que permanece",
+  "mobius": "Mobius",
+  "sylvie": "Sylvie",
+  "deadpool": "Wade Wilson / Deadpool",
+  "logan": "Logan / Wolverine",
+  "agatha": "Agatha Harkness",
+  "matt": "Matt Murdock / Daredevil",
+  "kingpin": "Wilson Fisk / Kingpin",
+  "frank": "Frank Castle / Punisher",
+  "maya": "Maya Lopez / Echo",
+  "riri": "Riri Williams / Ironheart",
+  "f4": "Los 4 Fantásticos",
+  "doom": "Doctor Doom",
+  "ross": "Thaddeus Ross",
+  "talos": "Talos",
+  "uatu": "El Vigilante",
+  "peggy": "Peggy Carter",
+  "pepper": "Pepper Potts",
+  "mj": "MJ",
+  "ultron": "Ultron",
+  "zemo": "Helmut Zemo",
+  "simon": "Simon Williams / Wonder Man",
+  "trevor": "Trevor Slattery",
+  "jack": "Jack Russell / Hombre Lobo",
+  "bob": "Bob / Sentry",
+  "xmen": "Los X-Men",
+  "red-skull": "Red Skull",
+  "hela": "Hela",
+  "namor": "Namor",
+  "billy": "Billy / Wiccan",
+  "ramonda": "Ramonda"
+ },
+ "titulos": [
+  {
+   "id": "ojos-de-wakanda",
+   "titulo": "Ojos de Wakanda",
+   "original": "Eyes of Wakanda",
+   "tipo": "animacion",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-08-01",
+   "crono": 1,
+   "ambientada": "Siglos antes del presente",
+   "sinopsis": "Antología animada sobre guerreros wakandianos que recuperan artefactos de vibranium a lo largo de la historia.",
+   "personajes": [
+    "okoye",
+    "tchalla"
+   ],
+   "conexiones": [
+    {
+     "id": "pantera-negra",
+     "nota": "Amplía la historia de Wakanda y sus guerreras Hatut Zeraze"
+    },
+    {
+     "id": "wakanda-forever",
+     "nota": "Mismo linaje wakandiano"
+    }
+   ]
+  },
+  {
+   "id": "capitan-america-1",
+   "titulo": "Capitán América: El primer vengador",
+   "original": "Captain America: The First Avenger",
+   "tipo": "pelicula",
+   "fase": 1,
+   "saga": "infinito",
+   "estreno": "2011-07-22",
+   "crono": 2,
+   "ambientada": "1942–1945",
+   "sinopsis": "Un joven frágil se convierte en supersoldado durante la Segunda Guerra Mundial y enfrenta a Hydra.",
+   "personajes": [
+    "cap",
+    "bucky",
+    "peggy",
+    "red-skull"
+   ],
+   "conexiones": [
+    {
+     "id": "vengadores",
+     "nota": "Steve despierta en el presente y se une al equipo"
+    },
+    {
+     "id": "capitana-marvel",
+     "nota": "Aparece el Teseracto"
+    },
+    {
+     "id": "endgame",
+     "nota": "El destino final de Steve y Peggy"
+    }
+   ]
+  },
+  {
+   "id": "capitana-marvel",
+   "titulo": "Capitana Marvel",
+   "original": "Captain Marvel",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2019-03-08",
+   "crono": 3,
+   "ambientada": "1995",
+   "sinopsis": "Una piloto con poderes cósmicos descubre su pasado mientras una guerra entre krees y skrulls llega a la Tierra.",
+   "personajes": [
+    "carol",
+    "fury",
+    "talos"
+   ],
+   "conexiones": [
+    {
+     "id": "endgame",
+     "nota": "Carol responde al llamado de Fury"
+    },
+    {
+     "id": "the-marvels",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "invasion-secreta",
+     "nota": "Regresan Talos y los skrulls"
+    }
+   ]
+  },
+  {
+   "id": "iron-man",
+   "titulo": "Iron Man: El hombre de hierro",
+   "original": "Iron Man",
+   "tipo": "pelicula",
+   "fase": 1,
+   "saga": "infinito",
+   "estreno": "2008-05-02",
+   "crono": 4,
+   "ambientada": "2010",
+   "sinopsis": "Un empresario de armas construye una armadura para escapar de un secuestro y decide cambiar de rumbo.",
+   "personajes": [
+    "iron-man",
+    "pepper",
+    "rhodey",
+    "fury"
+   ],
+   "conexiones": [
+    {
+     "id": "iron-man-2",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "vengadores",
+     "nota": "Fury menciona la Iniciativa Vengadores"
+    }
+   ]
+  },
+  {
+   "id": "iron-man-2",
+   "titulo": "Iron Man 2",
+   "original": "Iron Man 2",
+   "tipo": "pelicula",
+   "fase": 1,
+   "saga": "infinito",
+   "estreno": "2010-05-07",
+   "crono": 5,
+   "ambientada": "2011",
+   "sinopsis": "Tony enfrenta presiones del gobierno, un rival con tecnología propia y su salud en deterioro.",
+   "personajes": [
+    "iron-man",
+    "natasha",
+    "rhodey",
+    "pepper",
+    "fury"
+   ],
+   "conexiones": [
+    {
+     "id": "iron-man",
+     "nota": "Continúa la historia de Tony"
+    },
+    {
+     "id": "black-widow",
+     "nota": "Primera aparición de Natasha"
+    },
+    {
+     "id": "thor",
+     "nota": "Pista del martillo en Nuevo México"
+    }
+   ]
+  },
+  {
+   "id": "hulk",
+   "titulo": "El increíble Hulk",
+   "original": "The Incredible Hulk",
+   "tipo": "pelicula",
+   "fase": 1,
+   "saga": "infinito",
+   "estreno": "2008-06-13",
+   "crono": 6,
+   "ambientada": "2011",
+   "sinopsis": "Bruce Banner huye del ejército mientras busca una cura para su transformación.",
+   "personajes": [
+    "hulk",
+    "ross"
+   ],
+   "conexiones": [
+    {
+     "id": "vengadores",
+     "nota": "Banner se une al equipo"
+    },
+    {
+     "id": "capitan-america-4",
+     "nota": "Regresa Thaddeus Ross"
+    },
+    {
+     "id": "she-hulk",
+     "nota": "Origen del poder de Jennifer"
+    }
+   ]
+  },
+  {
+   "id": "thor",
+   "titulo": "Thor",
+   "original": "Thor",
+   "tipo": "pelicula",
+   "fase": 1,
+   "saga": "infinito",
+   "estreno": "2011-05-06",
+   "crono": 7,
+   "ambientada": "2011",
+   "sinopsis": "El heredero de Asgard es desterrado a la Tierra y debe demostrar que es digno de su martillo.",
+   "personajes": [
+    "thor",
+    "loki",
+    "clint"
+   ],
+   "conexiones": [
+    {
+     "id": "vengadores",
+     "nota": "Loki llega a la Tierra con el Teseracto"
+    },
+    {
+     "id": "thor-2",
+     "nota": "Secuela directa"
+    }
+   ]
+  },
+  {
+   "id": "vengadores",
+   "titulo": "Los Vengadores",
+   "original": "The Avengers",
+   "tipo": "pelicula",
+   "fase": 1,
+   "saga": "infinito",
+   "estreno": "2012-05-04",
+   "crono": 8,
+   "ambientada": "2012",
+   "sinopsis": "Nick Fury reúne a un equipo de héroes para detener la invasión que lidera Loki en Nueva York.",
+   "personajes": [
+    "iron-man",
+    "cap",
+    "thor",
+    "hulk",
+    "natasha",
+    "clint",
+    "fury",
+    "loki"
+   ],
+   "conexiones": [
+    {
+     "id": "thor",
+     "nota": "Loki regresa como villano"
+    },
+    {
+     "id": "capitan-america-1",
+     "nota": "El Teseracto de Hydra"
+    },
+    {
+     "id": "era-de-ultron",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "infinity-war",
+     "nota": "Primera aparición de Thanos"
+    }
+   ]
+  },
+  {
+   "id": "iron-man-3",
+   "titulo": "Iron Man 3",
+   "original": "Iron Man 3",
+   "tipo": "pelicula",
+   "fase": 2,
+   "saga": "infinito",
+   "estreno": "2013-05-03",
+   "crono": 9,
+   "ambientada": "2012",
+   "sinopsis": "Tony enfrenta ataques de ansiedad y a un terrorista conocido como el Mandarín.",
+   "personajes": [
+    "iron-man",
+    "pepper",
+    "rhodey",
+    "trevor"
+   ],
+   "conexiones": [
+    {
+     "id": "vengadores",
+     "nota": "Tony sufre las secuelas de Nueva York"
+    },
+    {
+     "id": "shang-chi",
+     "nota": "Se aclara quién es el verdadero Mandarín"
+    },
+    {
+     "id": "wonder-man",
+     "nota": "Regresa Trevor Slattery"
+    }
+   ]
+  },
+  {
+   "id": "thor-2",
+   "titulo": "Thor: Un mundo oscuro",
+   "original": "Thor: The Dark World",
+   "tipo": "pelicula",
+   "fase": 2,
+   "saga": "infinito",
+   "estreno": "2013-11-08",
+   "crono": 10,
+   "ambientada": "2013",
+   "sinopsis": "Thor y Loki se alían contra los elfos oscuros, que buscan una de las Gemas del Infinito.",
+   "personajes": [
+    "thor",
+    "loki"
+   ],
+   "conexiones": [
+    {
+     "id": "thor",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "guardianes-1",
+     "nota": "El Coleccionista recibe el Éter"
+    },
+    {
+     "id": "endgame",
+     "nota": "Viaje en el tiempo a Asgard"
+    }
+   ]
+  },
+  {
+   "id": "capitan-america-2",
+   "titulo": "Capitán América y el Soldado del Invierno",
+   "original": "Captain America: The Winter Soldier",
+   "tipo": "pelicula",
+   "fase": 2,
+   "saga": "infinito",
+   "estreno": "2014-04-04",
+   "crono": 11,
+   "ambientada": "2014",
+   "sinopsis": "Steve descubre que Hydra se infiltró en S.H.I.E.L.D. y se enfrenta a un viejo amigo.",
+   "personajes": [
+    "cap",
+    "natasha",
+    "sam",
+    "bucky",
+    "fury"
+   ],
+   "conexiones": [
+    {
+     "id": "capitan-america-1",
+     "nota": "Bucky regresa como asesino"
+    },
+    {
+     "id": "civil-war",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "falcon-soldado",
+     "nota": "Origen de la dupla Sam y Bucky"
+    }
+   ]
+  },
+  {
+   "id": "guardianes-1",
+   "titulo": "Guardianes de la Galaxia",
+   "original": "Guardians of the Galaxy",
+   "tipo": "pelicula",
+   "fase": 2,
+   "saga": "infinito",
+   "estreno": "2014-08-01",
+   "crono": 12,
+   "ambientada": "2014",
+   "sinopsis": "Un grupo de inadaptados se une para impedir que una gema poderosa caiga en malas manos.",
+   "personajes": [
+    "quill",
+    "gamora",
+    "rocket",
+    "groot",
+    "drax",
+    "nebula",
+    "thanos"
+   ],
+   "conexiones": [
+    {
+     "id": "guardianes-2",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "infinity-war",
+     "nota": "Thanos y la Gema del Poder"
+    }
+   ]
+  },
+  {
+   "id": "guardianes-2",
+   "titulo": "Guardianes de la Galaxia Vol. 2",
+   "original": "Guardians of the Galaxy Vol. 2",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2017-05-05",
+   "crono": 13,
+   "ambientada": "2014",
+   "sinopsis": "Los Guardianes conocen al padre de Quill, un ser con planes de escala cósmica.",
+   "personajes": [
+    "quill",
+    "gamora",
+    "rocket",
+    "groot",
+    "drax",
+    "nebula",
+    "mantis"
+   ],
+   "conexiones": [
+    {
+     "id": "guardianes-1",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "infinity-war",
+     "nota": "El equipo encuentra a Thor"
+    },
+    {
+     "id": "guardianes-3",
+     "nota": "Cierre de la trilogía"
+    }
+   ]
+  },
+  {
+   "id": "yo-soy-groot",
+   "titulo": "Yo soy Groot",
+   "original": "I Am Groot",
+   "tipo": "animacion",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-08-10",
+   "crono": 14,
+   "ambientada": "Entre 2014 y 2016",
+   "sinopsis": "Cortos animados sobre las travesuras de Baby Groot. Dos temporadas.",
+   "personajes": [
+    "groot"
+   ],
+   "conexiones": [
+    {
+     "id": "guardianes-2",
+     "nota": "Baby Groot de la segunda película"
+    }
+   ]
+  },
+  {
+   "id": "era-de-ultron",
+   "titulo": "Avengers: Era de Ultrón",
+   "original": "Avengers: Age of Ultron",
+   "tipo": "pelicula",
+   "fase": 2,
+   "saga": "infinito",
+   "estreno": "2015-05-01",
+   "crono": 15,
+   "ambientada": "2015",
+   "sinopsis": "Tony crea una inteligencia artificial de defensa que se vuelve contra la humanidad.",
+   "personajes": [
+    "iron-man",
+    "cap",
+    "thor",
+    "hulk",
+    "natasha",
+    "clint",
+    "wanda",
+    "vision",
+    "ultron"
+   ],
+   "conexiones": [
+    {
+     "id": "vengadores",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "civil-war",
+     "nota": "Las consecuencias de Sokovia"
+    },
+    {
+     "id": "wandavision",
+     "nota": "Nacen Visión y la relación con Wanda"
+    },
+    {
+     "id": "visionquest",
+     "nota": "Regresa Ultrón"
+    }
+   ]
+  },
+  {
+   "id": "ant-man",
+   "titulo": "Ant-Man: El hombre hormiga",
+   "original": "Ant-Man",
+   "tipo": "pelicula",
+   "fase": 2,
+   "saga": "infinito",
+   "estreno": "2015-07-17",
+   "crono": 16,
+   "ambientada": "2015",
+   "sinopsis": "Un exconvicto hereda un traje que le permite encogerse y planea un último robo.",
+   "personajes": [
+    "scott",
+    "hope",
+    "hank"
+   ],
+   "conexiones": [
+    {
+     "id": "civil-war",
+     "nota": "Scott se une al bando de Steve"
+    },
+    {
+     "id": "ant-man-2",
+     "nota": "Secuela directa"
+    }
+   ]
+  },
+  {
+   "id": "civil-war",
+   "titulo": "Capitán América: Civil War",
+   "original": "Captain America: Civil War",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2016-05-06",
+   "crono": 17,
+   "ambientada": "2016",
+   "sinopsis": "Un tratado para supervisar a los héroes divide a los Vengadores en dos bandos.",
+   "personajes": [
+    "cap",
+    "iron-man",
+    "bucky",
+    "natasha",
+    "sam",
+    "tchalla",
+    "peter",
+    "scott",
+    "zemo",
+    "ross"
+   ],
+   "conexiones": [
+    {
+     "id": "era-de-ultron",
+     "nota": "Los Acuerdos de Sokovia"
+    },
+    {
+     "id": "pantera-negra",
+     "nota": "Debut de T'Challa"
+    },
+    {
+     "id": "spider-man-1",
+     "nota": "Debut de Peter Parker"
+    },
+    {
+     "id": "falcon-soldado",
+     "nota": "Regresa Zemo"
+    }
+   ]
+  },
+  {
+   "id": "black-widow",
+   "titulo": "Black Widow",
+   "original": "Black Widow",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-07-09",
+   "crono": 18,
+   "ambientada": "2016",
+   "sinopsis": "Natasha enfrenta su pasado en el programa de espías de la Habitación Roja.",
+   "personajes": [
+    "natasha",
+    "yelena"
+   ],
+   "conexiones": [
+    {
+     "id": "civil-war",
+     "nota": "Natasha está prófuga tras los Acuerdos"
+    },
+    {
+     "id": "ojo-de-halcon",
+     "nota": "Yelena busca respuestas"
+    },
+    {
+     "id": "thunderbolts",
+     "nota": "Yelena lidera al nuevo equipo"
+    }
+   ]
+  },
+  {
+   "id": "pantera-negra",
+   "titulo": "Pantera Negra",
+   "original": "Black Panther",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2018-02-16",
+   "crono": 19,
+   "ambientada": "2016",
+   "sinopsis": "T'Challa regresa a Wakanda para reinar y enfrenta a un retador que reclama el trono.",
+   "personajes": [
+    "tchalla",
+    "shuri",
+    "okoye",
+    "ramonda"
+   ],
+   "conexiones": [
+    {
+     "id": "civil-war",
+     "nota": "T'Challa asume el trono"
+    },
+    {
+     "id": "infinity-war",
+     "nota": "Batalla de Wakanda"
+    },
+    {
+     "id": "wakanda-forever",
+     "nota": "Secuela directa"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-1",
+   "titulo": "Spider-Man: De regreso a casa",
+   "original": "Spider-Man: Homecoming",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2017-07-07",
+   "crono": 20,
+   "ambientada": "2016",
+   "sinopsis": "Peter intenta equilibrar la preparatoria con su vida como héroe bajo la tutela de Tony.",
+   "personajes": [
+    "peter",
+    "iron-man",
+    "mj"
+   ],
+   "conexiones": [
+    {
+     "id": "civil-war",
+     "nota": "Peter regresa de Berlín"
+    },
+    {
+     "id": "spider-man-2",
+     "nota": "Secuela directa"
+    }
+   ]
+  },
+  {
+   "id": "doctor-strange",
+   "titulo": "Doctor Strange: Hechicero supremo",
+   "original": "Doctor Strange",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2016-11-04",
+   "crono": 21,
+   "ambientada": "2016–2017",
+   "sinopsis": "Un cirujano arrogante pierde el uso de sus manos y descubre las artes místicas.",
+   "personajes": [
+    "strange",
+    "wong"
+   ],
+   "conexiones": [
+    {
+     "id": "thor-3",
+     "nota": "Strange ayuda a Thor a buscar a Odín"
+    },
+    {
+     "id": "doctor-strange-2",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "infinity-war",
+     "nota": "La Gema del Tiempo"
+    }
+   ]
+  },
+  {
+   "id": "thor-3",
+   "titulo": "Thor: Ragnarok",
+   "original": "Thor: Ragnarok",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2017-11-03",
+   "crono": 22,
+   "ambientada": "2017",
+   "sinopsis": "Thor queda atrapado en un planeta de gladiadores mientras su hermana mayor toma Asgard.",
+   "personajes": [
+    "thor",
+    "loki",
+    "hulk",
+    "valkyrie",
+    "hela"
+   ],
+   "conexiones": [
+    {
+     "id": "thor-2",
+     "nota": "Continúa la historia de Asgard"
+    },
+    {
+     "id": "infinity-war",
+     "nota": "La nave asgardiana es atacada"
+    },
+    {
+     "id": "thor-4",
+     "nota": "Secuela directa"
+    }
+   ]
+  },
+  {
+   "id": "ant-man-2",
+   "titulo": "Ant-Man y la Avispa",
+   "original": "Ant-Man and the Wasp",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2018-07-06",
+   "crono": 23,
+   "ambientada": "2018",
+   "sinopsis": "Scott y Hope intentan rescatar a Janet van Dyne del reino cuántico.",
+   "personajes": [
+    "scott",
+    "hope",
+    "hank",
+    "janet"
+   ],
+   "conexiones": [
+    {
+     "id": "ant-man",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "endgame",
+     "nota": "El reino cuántico como salida"
+    },
+    {
+     "id": "ant-man-3",
+     "nota": "Regreso al reino cuántico"
+    }
+   ]
+  },
+  {
+   "id": "infinity-war",
+   "titulo": "Avengers: Infinity War",
+   "original": "Avengers: Infinity War",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2018-04-27",
+   "crono": 24,
+   "ambientada": "2018",
+   "sinopsis": "Thanos busca reunir las seis Gemas del Infinito y los héroes intentan detenerlo en varios frentes.",
+   "personajes": [
+    "thanos",
+    "iron-man",
+    "cap",
+    "thor",
+    "hulk",
+    "strange",
+    "peter",
+    "tchalla",
+    "quill",
+    "gamora",
+    "wanda",
+    "vision"
+   ],
+   "conexiones": [
+    {
+     "id": "vengadores",
+     "nota": "Thanos por fin actúa"
+    },
+    {
+     "id": "thor-3",
+     "nota": "Continúa justo después"
+    },
+    {
+     "id": "endgame",
+     "nota": "Desenlace directo"
+    }
+   ]
+  },
+  {
+   "id": "endgame",
+   "titulo": "Avengers: Endgame",
+   "original": "Avengers: Endgame",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2019-04-26",
+   "crono": 25,
+   "ambientada": "2018–2023",
+   "sinopsis": "Los Vengadores sobrevivientes intentan revertir la catástrofe causada por Thanos.",
+   "personajes": [
+    "iron-man",
+    "cap",
+    "thor",
+    "hulk",
+    "natasha",
+    "clint",
+    "carol",
+    "scott",
+    "nebula",
+    "rocket",
+    "thanos"
+   ],
+   "conexiones": [
+    {
+     "id": "infinity-war",
+     "nota": "Desenlace directo"
+    },
+    {
+     "id": "loki-1",
+     "nota": "Loki escapa con el Teseracto"
+    },
+    {
+     "id": "falcon-soldado",
+     "nota": "Sam recibe el escudo"
+    },
+    {
+     "id": "spider-man-2",
+     "nota": "El mundo tras el regreso"
+    }
+   ]
+  },
+  {
+   "id": "loki-1",
+   "titulo": "Loki (temporada 1)",
+   "original": "Loki (Season 1)",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-06-09",
+   "crono": 26,
+   "ambientada": "Fuera del tiempo",
+   "sinopsis": "Una variante de Loki es reclutada por la Autoridad de Variación Temporal.",
+   "personajes": [
+    "loki",
+    "mobius",
+    "sylvie",
+    "kang"
+   ],
+   "conexiones": [
+    {
+     "id": "endgame",
+     "nota": "El Loki de 2012 que escapa"
+    },
+    {
+     "id": "loki-2",
+     "nota": "Continúa"
+    },
+    {
+     "id": "ant-man-3",
+     "nota": "Las variantes de Kang"
+    }
+   ]
+  },
+  {
+   "id": "what-if-1",
+   "titulo": "¿Qué pasaría si...? (temporada 1)",
+   "original": "What If...? (Season 1)",
+   "tipo": "animacion",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-08-11",
+   "crono": 27,
+   "ambientada": "Multiverso",
+   "sinopsis": "El Vigilante muestra realidades alternas donde la historia tomó otro rumbo.",
+   "personajes": [
+    "uatu",
+    "peggy",
+    "strange",
+    "tchalla"
+   ],
+   "conexiones": [
+    {
+     "id": "loki-1",
+     "nota": "Consecuencia de las ramas del multiverso"
+    },
+    {
+     "id": "marvel-zombies",
+     "nota": "Origen del universo zombi"
+    },
+    {
+     "id": "what-if-2",
+     "nota": "Continúa"
+    }
+   ]
+  },
+  {
+   "id": "wandavision",
+   "titulo": "WandaVision",
+   "original": "WandaVision",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-01-15",
+   "crono": 28,
+   "ambientada": "2023",
+   "sinopsis": "Wanda y Visión viven en una comedia de televisión que esconde algo más.",
+   "personajes": [
+    "wanda",
+    "vision",
+    "monica",
+    "agatha"
+   ],
+   "conexiones": [
+    {
+     "id": "endgame",
+     "nota": "El duelo de Wanda"
+    },
+    {
+     "id": "doctor-strange-2",
+     "nota": "Wanda como Bruja Escarlata"
+    },
+    {
+     "id": "agatha",
+     "nota": "Spin-off"
+    },
+    {
+     "id": "visionquest",
+     "nota": "Destino de Visión Blanco"
+    }
+   ]
+  },
+  {
+   "id": "falcon-soldado",
+   "titulo": "Falcon y el Soldado del Invierno",
+   "original": "The Falcon and the Winter Soldier",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-03-19",
+   "crono": 29,
+   "ambientada": "2024",
+   "sinopsis": "Sam y Bucky enfrentan un mundo cambiado tras el regreso de la mitad de la población.",
+   "personajes": [
+    "sam",
+    "bucky",
+    "zemo"
+   ],
+   "conexiones": [
+    {
+     "id": "endgame",
+     "nota": "Sam decide qué hacer con el escudo"
+    },
+    {
+     "id": "capitan-america-4",
+     "nota": "Sam como Capitán América"
+    },
+    {
+     "id": "thunderbolts",
+     "nota": "Bucky y John Walker"
+    }
+   ]
+  },
+  {
+   "id": "shang-chi",
+   "titulo": "Shang-Chi y la leyenda de los diez anillos",
+   "original": "Shang-Chi and the Legend of the Ten Rings",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-09-03",
+   "crono": 30,
+   "ambientada": "2024",
+   "sinopsis": "Un joven debe enfrentar a su padre, líder de la organización de los Diez Anillos.",
+   "personajes": [
+    "shang-chi",
+    "wong",
+    "trevor"
+   ],
+   "conexiones": [
+    {
+     "id": "iron-man-3",
+     "nota": "El verdadero Mandarín"
+    },
+    {
+     "id": "she-hulk",
+     "nota": "Wong vuelve a aparecer"
+    }
+   ]
+  },
+  {
+   "id": "eternals",
+   "titulo": "Eternals",
+   "original": "Eternals",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-11-05",
+   "crono": 31,
+   "ambientada": "2024 (y la historia humana)",
+   "sinopsis": "Seres inmortales que han vivido en secreto en la Tierra se reúnen ante una amenaza antigua.",
+   "personajes": [
+    "eternos"
+   ],
+   "conexiones": [
+    {
+     "id": "endgame",
+     "nota": "El regreso de la población despierta a un Celestial"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-2",
+   "titulo": "Spider-Man: Lejos de casa",
+   "original": "Spider-Man: Far From Home",
+   "tipo": "pelicula",
+   "fase": 3,
+   "saga": "infinito",
+   "estreno": "2019-07-02",
+   "crono": 32,
+   "ambientada": "2024",
+   "sinopsis": "En un viaje escolar por Europa, Peter enfrenta a un héroe que no es lo que parece.",
+   "personajes": [
+    "peter",
+    "mj",
+    "fury"
+   ],
+   "conexiones": [
+    {
+     "id": "endgame",
+     "nota": "El duelo por Tony"
+    },
+    {
+     "id": "spider-man-3",
+     "nota": "Continúa justo después"
+    },
+    {
+     "id": "invasion-secreta",
+     "nota": "Talos suplantando a Fury"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-3",
+   "titulo": "Spider-Man: Sin camino a casa",
+   "original": "Spider-Man: No Way Home",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-12-17",
+   "crono": 33,
+   "ambientada": "2024",
+   "sinopsis": "Con su identidad expuesta, Peter pide ayuda a Strange y abre la puerta al multiverso.",
+   "personajes": [
+    "peter",
+    "strange",
+    "mj",
+    "wong"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-2",
+     "nota": "Continúa justo después"
+    },
+    {
+     "id": "doctor-strange-2",
+     "nota": "Las grietas del multiverso"
+    },
+    {
+     "id": "spider-man-4",
+     "nota": "Secuela directa"
+    }
+   ]
+  },
+  {
+   "id": "doctor-strange-2",
+   "titulo": "Doctor Strange en el multiverso de la locura",
+   "original": "Doctor Strange in the Multiverse of Madness",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-05-06",
+   "crono": 34,
+   "ambientada": "2024",
+   "sinopsis": "Strange protege a una joven capaz de viajar entre universos de una amenaza inesperada.",
+   "personajes": [
+    "strange",
+    "wanda",
+    "wong"
+   ],
+   "conexiones": [
+    {
+     "id": "wandavision",
+     "nota": "Wanda tras Westview"
+    },
+    {
+     "id": "spider-man-3",
+     "nota": "El multiverso abierto"
+    }
+   ]
+  },
+  {
+   "id": "ojo-de-halcon",
+   "titulo": "Ojo de Halcón",
+   "original": "Hawkeye",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2021-11-24",
+   "crono": 35,
+   "ambientada": "Diciembre de 2024",
+   "sinopsis": "Clint y la joven arquera Kate Bishop enfrentan enemigos del pasado en Navidad.",
+   "personajes": [
+    "clint",
+    "kate",
+    "yelena",
+    "maya",
+    "kingpin"
+   ],
+   "conexiones": [
+    {
+     "id": "black-widow",
+     "nota": "Yelena busca a Clint"
+    },
+    {
+     "id": "echo",
+     "nota": "Spin-off de Maya Lopez"
+    },
+    {
+     "id": "daredevil-1",
+     "nota": "Regresa Kingpin"
+    }
+   ]
+  },
+  {
+   "id": "echo",
+   "titulo": "Echo",
+   "original": "Echo",
+   "tipo": "serie",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2024-01-09",
+   "crono": 36,
+   "ambientada": "2025",
+   "sinopsis": "Maya Lopez regresa a su pueblo natal y enfrenta su pasado con el crimen organizado.",
+   "personajes": [
+    "maya",
+    "kingpin",
+    "matt"
+   ],
+   "conexiones": [
+    {
+     "id": "ojo-de-halcon",
+     "nota": "Maya tras su enfrentamiento con Fisk"
+    },
+    {
+     "id": "daredevil-1",
+     "nota": "Fisk vuelve a Nueva York"
+    }
+   ]
+  },
+  {
+   "id": "moon-knight",
+   "titulo": "Moon Knight",
+   "original": "Moon Knight",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-03-30",
+   "crono": 37,
+   "ambientada": "2025",
+   "sinopsis": "Un hombre con identidades disociadas se ve envuelto en un conflicto entre dioses egipcios.",
+   "personajes": [
+    "marc"
+   ],
+   "conexiones": []
+  },
+  {
+   "id": "wakanda-forever",
+   "titulo": "Pantera Negra: Wakanda por siempre",
+   "original": "Black Panther: Wakanda Forever",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-11-11",
+   "crono": 38,
+   "ambientada": "2025",
+   "sinopsis": "Wakanda guarda luto por su rey mientras surge una nación submarina poderosa.",
+   "personajes": [
+    "shuri",
+    "okoye",
+    "ramonda",
+    "namor",
+    "riri"
+   ],
+   "conexiones": [
+    {
+     "id": "pantera-negra",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "ironheart",
+     "nota": "Debut de Riri Williams"
+    }
+   ]
+  },
+  {
+   "id": "she-hulk",
+   "titulo": "She-Hulk: Abogada Hulka",
+   "original": "She-Hulk: Attorney at Law",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-08-18",
+   "crono": 39,
+   "ambientada": "2025",
+   "sinopsis": "Una abogada adquiere los poderes de su primo Bruce y se especializa en casos sobrehumanos.",
+   "personajes": [
+    "jen",
+    "hulk",
+    "wong",
+    "matt"
+   ],
+   "conexiones": [
+    {
+     "id": "hulk",
+     "nota": "Jennifer obtiene el poder de Bruce"
+    },
+    {
+     "id": "daredevil-1",
+     "nota": "Aparece Matt Murdock"
+    }
+   ]
+  },
+  {
+   "id": "ms-marvel",
+   "titulo": "Ms. Marvel",
+   "original": "Ms. Marvel",
+   "tipo": "serie",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-06-08",
+   "crono": 40,
+   "ambientada": "2025",
+   "sinopsis": "Una adolescente fanática de Capitana Marvel descubre poderes ligados a su herencia familiar.",
+   "personajes": [
+    "kamala"
+   ],
+   "conexiones": [
+    {
+     "id": "the-marvels",
+     "nota": "Kamala conoce a su ídola"
+    }
+   ]
+  },
+  {
+   "id": "thor-4",
+   "titulo": "Thor: Amor y trueno",
+   "original": "Thor: Love and Thunder",
+   "tipo": "pelicula",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-07-08",
+   "crono": 41,
+   "ambientada": "2025",
+   "sinopsis": "Thor busca paz interior pero debe enfrentar a un asesino de dioses.",
+   "personajes": [
+    "thor",
+    "valkyrie"
+   ],
+   "conexiones": [
+    {
+     "id": "thor-3",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "endgame",
+     "nota": "Thor viaja con los Guardianes"
+    }
+   ]
+  },
+  {
+   "id": "hombre-lobo",
+   "titulo": "La maldición del Hombre Lobo",
+   "original": "Werewolf by Night",
+   "tipo": "especial",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-10-07",
+   "crono": 42,
+   "ambientada": "Sin fecha precisa",
+   "sinopsis": "Especial en blanco y negro sobre cazadores de monstruos que compiten por una reliquia.",
+   "personajes": [
+    "jack"
+   ],
+   "conexiones": []
+  },
+  {
+   "id": "especial-guardianes",
+   "titulo": "Guardianes de la Galaxia: Especial felices fiestas",
+   "original": "The Guardians of the Galaxy Holiday Special",
+   "tipo": "especial",
+   "fase": 4,
+   "saga": "multiverso",
+   "estreno": "2022-11-25",
+   "crono": 43,
+   "ambientada": "2025",
+   "sinopsis": "Mantis y Drax buscan el regalo navideño perfecto para Quill.",
+   "personajes": [
+    "quill",
+    "mantis",
+    "drax"
+   ],
+   "conexiones": [
+    {
+     "id": "thor-4",
+     "nota": "Después de viajar con Thor"
+    },
+    {
+     "id": "guardianes-3",
+     "nota": "Antesala de la tercera película"
+    }
+   ]
+  },
+  {
+   "id": "ant-man-3",
+   "titulo": "Ant-Man y la Avispa: Quantumanía",
+   "original": "Ant-Man and the Wasp: Quantumania",
+   "tipo": "pelicula",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2023-02-17",
+   "crono": 44,
+   "ambientada": "2026",
+   "sinopsis": "La familia de Scott queda atrapada en el reino cuántico ante un conquistador exiliado.",
+   "personajes": [
+    "scott",
+    "hope",
+    "hank",
+    "janet",
+    "kang"
+   ],
+   "conexiones": [
+    {
+     "id": "ant-man-2",
+     "nota": "Secuela directa"
+    },
+    {
+     "id": "loki-2",
+     "nota": "Variantes de Kang"
+    }
+   ]
+  },
+  {
+   "id": "guardianes-3",
+   "titulo": "Guardianes de la Galaxia Vol. 3",
+   "original": "Guardians of the Galaxy Vol. 3",
+   "tipo": "pelicula",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2023-05-05",
+   "crono": 45,
+   "ambientada": "2026",
+   "sinopsis": "Los Guardianes descubren el origen de Rocket mientras intentan salvarlo.",
+   "personajes": [
+    "quill",
+    "rocket",
+    "gamora",
+    "nebula",
+    "drax",
+    "mantis",
+    "groot"
+   ],
+   "conexiones": [
+    {
+     "id": "guardianes-2",
+     "nota": "Cierre de la trilogía"
+    },
+    {
+     "id": "endgame",
+     "nota": "Una Gamora distinta"
+    }
+   ]
+  },
+  {
+   "id": "invasion-secreta",
+   "titulo": "Invasión secreta",
+   "original": "Secret Invasion",
+   "tipo": "serie",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2023-06-21",
+   "crono": 46,
+   "ambientada": "2026",
+   "sinopsis": "Nick Fury descubre que skrulls infiltrados en el poder planean una guerra.",
+   "personajes": [
+    "fury",
+    "talos",
+    "rhodey"
+   ],
+   "conexiones": [
+    {
+     "id": "capitana-marvel",
+     "nota": "Los skrulls en la Tierra"
+    },
+    {
+     "id": "the-marvels",
+     "nota": "Fury en la estación espacial"
+    }
+   ]
+  },
+  {
+   "id": "the-marvels",
+   "titulo": "Las Marvels",
+   "original": "The Marvels",
+   "tipo": "pelicula",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2023-11-10",
+   "crono": 47,
+   "ambientada": "2026",
+   "sinopsis": "Carol, Monica y Kamala intercambian lugares cada vez que usan sus poderes.",
+   "personajes": [
+    "carol",
+    "monica",
+    "kamala",
+    "fury"
+   ],
+   "conexiones": [
+    {
+     "id": "capitana-marvel",
+     "nota": "Secuela"
+    },
+    {
+     "id": "ms-marvel",
+     "nota": "Continúa la historia de Kamala"
+    },
+    {
+     "id": "wandavision",
+     "nota": "Los poderes de Monica"
+    }
+   ]
+  },
+  {
+   "id": "loki-2",
+   "titulo": "Loki (temporada 2)",
+   "original": "Loki (Season 2)",
+   "tipo": "serie",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2023-10-05",
+   "crono": 48,
+   "ambientada": "Fuera del tiempo",
+   "sinopsis": "Loki intenta salvar a la AVT mientras el telar temporal se colapsa.",
+   "personajes": [
+    "loki",
+    "mobius",
+    "sylvie",
+    "kang"
+   ],
+   "conexiones": [
+    {
+     "id": "loki-1",
+     "nota": "Continúa"
+    },
+    {
+     "id": "deadpool-wolverine",
+     "nota": "La AVT reaparece"
+    }
+   ]
+  },
+  {
+   "id": "deadpool-wolverine",
+   "titulo": "Deadpool & Wolverine",
+   "original": "Deadpool & Wolverine",
+   "tipo": "pelicula",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2024-07-26",
+   "crono": 49,
+   "ambientada": "2024 y el Vacío",
+   "sinopsis": "Deadpool recluta a una variante de Wolverine para salvar su universo.",
+   "personajes": [
+    "deadpool",
+    "logan"
+   ],
+   "conexiones": [
+    {
+     "id": "loki-2",
+     "nota": "La AVT y el Vacío"
+    },
+    {
+     "id": "doomsday",
+     "nota": "Mutantes y el multiverso"
+    }
+   ]
+  },
+  {
+   "id": "what-if-2",
+   "titulo": "¿Qué pasaría si...? (temporada 2)",
+   "original": "What If...? (Season 2)",
+   "tipo": "animacion",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2023-12-22",
+   "crono": 50,
+   "ambientada": "Multiverso",
+   "sinopsis": "Nuevas realidades alternas narradas por El Vigilante.",
+   "personajes": [
+    "uatu",
+    "peggy"
+   ],
+   "conexiones": [
+    {
+     "id": "what-if-1",
+     "nota": "Continúa"
+    },
+    {
+     "id": "what-if-3",
+     "nota": "Continúa"
+    }
+   ]
+  },
+  {
+   "id": "what-if-3",
+   "titulo": "¿Qué pasaría si...? (temporada 3)",
+   "original": "What If...? (Season 3)",
+   "tipo": "animacion",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2024-12-22",
+   "crono": 51,
+   "ambientada": "Multiverso",
+   "sinopsis": "Última temporada de la antología del multiverso.",
+   "personajes": [
+    "uatu"
+   ],
+   "conexiones": [
+    {
+     "id": "what-if-2",
+     "nota": "Continúa"
+    },
+    {
+     "id": "marvel-zombies",
+     "nota": "El universo zombi"
+    }
+   ]
+  },
+  {
+   "id": "marvel-zombies",
+   "titulo": "Marvel Zombies",
+   "original": "Marvel Zombies",
+   "tipo": "animacion",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-09-24",
+   "crono": 52,
+   "ambientada": "Universo alterno",
+   "sinopsis": "En un universo devastado por una plaga zombi, un grupo de sobrevivientes busca una salida.",
+   "personajes": [
+    "kamala",
+    "kate",
+    "shuri",
+    "wanda"
+   ],
+   "conexiones": [
+    {
+     "id": "what-if-1",
+     "nota": "Expande el universo zombi de la primera temporada"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-animado",
+   "titulo": "Tu amigable vecino Spider-Man",
+   "original": "Your Friendly Neighborhood Spider-Man",
+   "tipo": "animacion",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-01-29",
+   "crono": 53,
+   "ambientada": "Universo alterno",
+   "sinopsis": "Animación sobre el primer año de Peter como héroe en una realidad alterna.",
+   "personajes": [
+    "peter"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-1",
+     "nota": "Otra versión del primer año de Peter"
+    }
+   ]
+  },
+  {
+   "id": "agatha",
+   "titulo": "Agatha, ¿quién si no?",
+   "original": "Agatha All Along",
+   "tipo": "serie",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2024-09-18",
+   "crono": 54,
+   "ambientada": "2026–2027",
+   "sinopsis": "Agatha reúne un aquelarre para recorrer el Camino de las Brujas y recuperar sus poderes.",
+   "personajes": [
+    "agatha",
+    "billy"
+   ],
+   "conexiones": [
+    {
+     "id": "wandavision",
+     "nota": "Agatha tras Westview"
+    },
+    {
+     "id": "visionquest",
+     "nota": "El legado de Wanda"
+    }
+   ]
+  },
+  {
+   "id": "daredevil-1",
+   "titulo": "Daredevil: Renace (temporada 1)",
+   "original": "Daredevil: Born Again (Season 1)",
+   "tipo": "serie",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-03-04",
+   "crono": 55,
+   "ambientada": "2026–2027",
+   "sinopsis": "Matt Murdock y Wilson Fisk chocan de nuevo cuando Fisk llega a la alcaldía.",
+   "personajes": [
+    "matt",
+    "kingpin",
+    "frank"
+   ],
+   "conexiones": [
+    {
+     "id": "echo",
+     "nota": "Fisk vuelve a Nueva York"
+    },
+    {
+     "id": "she-hulk",
+     "nota": "Matt tras su aparición"
+    },
+    {
+     "id": "daredevil-2",
+     "nota": "Continúa"
+    }
+   ]
+  },
+  {
+   "id": "capitan-america-4",
+   "titulo": "Capitán América: Un nuevo mundo",
+   "original": "Captain America: Brave New World",
+   "tipo": "pelicula",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-02-14",
+   "crono": 56,
+   "ambientada": "2027",
+   "sinopsis": "Sam Wilson, ya como Capitán América, enfrenta una conspiración en torno al presidente Ross.",
+   "personajes": [
+    "sam",
+    "ross"
+   ],
+   "conexiones": [
+    {
+     "id": "falcon-soldado",
+     "nota": "Sam asume el escudo"
+    },
+    {
+     "id": "hulk",
+     "nota": "Ross y Samuel Sterns"
+    },
+    {
+     "id": "eternals",
+     "nota": "Restos del Celestial"
+    },
+    {
+     "id": "thunderbolts",
+     "nota": "Ross como presidente"
+    }
+   ]
+  },
+  {
+   "id": "thunderbolts",
+   "titulo": "Thunderbolts*",
+   "original": "Thunderbolts*",
+   "tipo": "pelicula",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-05-02",
+   "crono": 57,
+   "ambientada": "2027",
+   "sinopsis": "Un grupo de antihéroes desechables se ve obligado a trabajar en equipo.",
+   "personajes": [
+    "yelena",
+    "bucky",
+    "bob"
+   ],
+   "conexiones": [
+    {
+     "id": "black-widow",
+     "nota": "Yelena y Red Guardian"
+    },
+    {
+     "id": "falcon-soldado",
+     "nota": "John Walker"
+    },
+    {
+     "id": "capitan-america-4",
+     "nota": "Bucky en el Congreso"
+    },
+    {
+     "id": "doomsday",
+     "nota": "El equipo hacia el siguiente evento"
+    }
+   ]
+  },
+  {
+   "id": "ironheart",
+   "titulo": "Ironheart",
+   "original": "Ironheart",
+   "tipo": "serie",
+   "fase": 5,
+   "saga": "multiverso",
+   "estreno": "2025-06-24",
+   "crono": 58,
+   "ambientada": "2027",
+   "sinopsis": "Riri Williams regresa a Chicago y mezcla tecnología con magia para construir su armadura.",
+   "personajes": [
+    "riri"
+   ],
+   "conexiones": [
+    {
+     "id": "wakanda-forever",
+     "nota": "Riri tras Wakanda"
+    }
+   ]
+  },
+  {
+   "id": "wonder-man",
+   "titulo": "Wonder Man",
+   "original": "Wonder Man",
+   "tipo": "serie",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2026-01-27",
+   "crono": 59,
+   "ambientada": "Época actual",
+   "sinopsis": "Un actor con poderes intenta conseguir el papel de un superhéroe en Hollywood.",
+   "personajes": [
+    "simon",
+    "trevor"
+   ],
+   "conexiones": [
+    {
+     "id": "iron-man-3",
+     "nota": "Trevor Slattery y su papel de actor"
+    }
+   ]
+  },
+  {
+   "id": "daredevil-2",
+   "titulo": "Daredevil: Renace (temporada 2)",
+   "original": "Daredevil: Born Again (Season 2)",
+   "tipo": "serie",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2026-03-24",
+   "crono": 60,
+   "ambientada": "Época actual",
+   "sinopsis": "Segunda temporada del enfrentamiento entre Matt Murdock y el alcalde Fisk.",
+   "personajes": [
+    "matt",
+    "kingpin",
+    "frank"
+   ],
+   "conexiones": [
+    {
+     "id": "daredevil-1",
+     "nota": "Continúa"
+    },
+    {
+     "id": "punisher-especial",
+     "nota": "Frank Castle"
+    }
+   ]
+  },
+  {
+   "id": "punisher-especial",
+   "titulo": "The Punisher: One Last Kill",
+   "original": "The Punisher: One Last Kill",
+   "tipo": "especial",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2026-05-12",
+   "crono": 61,
+   "ambientada": "Época actual",
+   "sinopsis": "Especial centrado en Frank Castle.",
+   "personajes": [
+    "frank"
+   ],
+   "conexiones": [
+    {
+     "id": "daredevil-1",
+     "nota": "Frank tras Renace"
+    },
+    {
+     "id": "spider-man-4",
+     "nota": "Frank en Nueva York"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-4",
+   "titulo": "Spider-Man: Un nuevo día",
+   "original": "Spider-Man: Brand New Day",
+   "tipo": "pelicula",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2026-07-31",
+   "crono": 62,
+   "ambientada": "Época actual",
+   "sinopsis": "Peter empieza de cero en un mundo que ya no recuerda quién es.",
+   "personajes": [
+    "peter",
+    "hulk",
+    "frank"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Peter tras el hechizo que borró su identidad"
+    }
+   ]
+  },
+  {
+   "id": "visionquest",
+   "titulo": "VisionQuest",
+   "original": "VisionQuest",
+   "tipo": "serie",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2026-10-13",
+   "crono": 63,
+   "ambientada": "Época actual",
+   "sinopsis": "Visión busca recuperar su identidad.",
+   "personajes": [
+    "vision",
+    "ultron"
+   ],
+   "conexiones": [
+    {
+     "id": "wandavision",
+     "nota": "Visión Blanco"
+    },
+    {
+     "id": "era-de-ultron",
+     "nota": "Regresa Ultrón"
+    }
+   ]
+  },
+  {
+   "id": "cuatro-fantasticos",
+   "titulo": "Los 4 Fantásticos: Primeros pasos",
+   "original": "The Fantastic Four: First Steps",
+   "tipo": "pelicula",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2025-07-25",
+   "crono": 64,
+   "ambientada": "Otra Tierra, estética de los sesenta",
+   "sinopsis": "La primera familia de Marvel defiende su mundo retrofuturista de Galactus.",
+   "personajes": [
+    "f4"
+   ],
+   "conexiones": [
+    {
+     "id": "doomsday",
+     "nota": "La familia cruza al siguiente evento"
+    }
+   ]
+  },
+  {
+   "id": "doomsday",
+   "titulo": "Avengers: Doomsday",
+   "original": "Avengers: Doomsday",
+   "tipo": "pelicula",
+   "fase": 6,
+   "saga": "multiverso",
+   "estreno": "2026-12-18",
+   "crono": 65,
+   "ambientada": "Época actual",
+   "sinopsis": "Los héroes de varios universos se enfrentan a Doctor Doom.",
+   "personajes": [
+    "doom",
+    "thor",
+    "sam",
+    "f4",
+    "yelena",
+    "bucky",
+    "loki",
+    "shang-chi",
+    "xmen"
+   ],
+   "conexiones": [
+    {
+     "id": "cuatro-fantasticos",
+     "nota": "Los 4 Fantásticos"
+    },
+    {
+     "id": "thunderbolts",
+     "nota": "Los New Avengers"
+    },
+    {
+     "id": "deadpool-wolverine",
+     "nota": "Los mutantes"
+    },
+    {
+     "id": "endgame",
+     "nota": "El regreso de los Vengadores"
+    }
+   ]
+  }
+ ]
+}
