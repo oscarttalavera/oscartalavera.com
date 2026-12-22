@@ -71,7 +71,8 @@
   }
 
   /* ---------- carga ---------- */
-  fetch('/assets/data/mcu.json')
+  // La URL lleva la versión del build para no usar un JSON viejo de la caché
+  fetch($('mcu-guia').getAttribute('data-datos') || '/assets/data/mcu.json')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(iniciar)
     .catch(function () {
@@ -98,6 +99,8 @@
     $('mcu-corte').textContent = fecha(d.corte);
     $('mcu-nota').textContent = d.nota;
     $('mcu-otros-cuenta').textContent = d.titulos.length - mcu.length;
+    // Sin títulos opcionales en los datos, el interruptor no tiene caso
+    if (d.titulos.length === mcu.length) { estado.otros = false; $('mcu-otros').closest('.mcu-control').hidden = true; }
 
     construirFiltros();
     conectarEventos();

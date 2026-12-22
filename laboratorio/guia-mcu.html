@@ -5,7 +5,7 @@ description: Guía interactiva del Universo Cinematográfico de Marvel en orden 
 permalink: /laboratorio/guia-mcu/
 ---
 
-<section class="pt-36 md:pt-40 pb-20 md:pb-32 px-6 lg:px-24" id="mcu-guia">
+<section class="pt-36 md:pt-40 pb-20 md:pb-32 px-6 lg:px-24" id="mcu-guia" data-datos="/assets/data/mcu.json?v={{ site.time | date: '%s' }}">
   <a href="/laboratorio" class="mcu-back inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-500 hover:text-white transition-colors mb-10">
     <span class="material-symbols-outlined text-base" aria-hidden="true">west</span> Laboratorio
   </a>
@@ -175,6 +175,7 @@ permalink: /laboratorio/guia-mcu/
 
 .mcu-control { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
 @media (min-width: 768px) { .mcu-control { grid-template-columns: 9rem 1fr; align-items: center; } }
+.mcu-control[hidden] { display: none; }
 .mcu-label {
   display: block;
   font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #71717a;
