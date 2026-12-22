@@ -13,7 +13,7 @@
     return;
   }
 
-  var ORO = '#d9a441';
+  var ROJO = '#ef2b2d';
   var ORDEN_DIV = ['Peso completo', 'Peso semicompleto', 'Peso medio', 'Peso welter', 'Peso ligero', 'Peso pluma', 'Peso gallo', 'Peso mosca', 'Peso gallo femenil', 'Peso mosca femenil', 'Peso paja femenil'];
   var REGIONES = [
     { nombre: 'Norteamérica', lon: -98, lat: 38 },
@@ -103,8 +103,8 @@
     // Órbita punteada; al acercar sirve de lente: el globo no sale de ese círculo
     var lente = R * 1.12;
     ctx.save();
-    ctx.globalAlpha = 0.75;
-    ctx.strokeStyle = ORO;
+    ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = ROJO;
     ctx.lineWidth = 1;
     ctx.setLineDash([2.5, 7]);
     ctx.beginPath();
@@ -161,13 +161,13 @@
       // halo
       ctx.beginPath();
       ctx.arc(v.x, v.y, v.r + halo, 0, 2 * Math.PI);
-      ctx.strokeStyle = 'rgba(217,164,65,0.55)';
+      ctx.strokeStyle = 'rgba(239,43,45,0.75)';
       ctx.lineWidth = 1;
       ctx.stroke();
       // punto
       ctx.beginPath();
       ctx.arc(v.x, v.y, v.r, 0, 2 * Math.PI);
-      ctx.fillStyle = ORO;
+      ctx.fillStyle = ROJO;
       ctx.fill();
       if (v.c === seleccion || v.c === hover) {
         ctx.beginPath();
@@ -177,7 +177,7 @@
         ctx.stroke();
       }
       if (v.c.n >= 6 && v.r >= 6.5) {
-        ctx.fillStyle = '#000';
+        ctx.fillStyle = '#fff';
         ctx.font = '800 ' + Math.round(Math.min(12, v.r * 0.95)) + 'px Inter, sans-serif';
         ctx.fillText(v.c.n, v.x, v.y + 0.5);
       }
@@ -376,8 +376,9 @@
     $('ufc-ficha-ciudad').textContent = c.ciudad;
     $('ufc-ficha-meta').innerHTML = esc(c.pais) + ' · ' + c.n + (c.n === 1 ? ' peleador' : ' peleadores') + aprox;
     $('ufc-ficha-lista').innerHTML = c.lista.map(function (p) {
-      var nombre = p.ufc
-        ? '<a class="p-nombre" href="' + esc(p.ufc) + '" target="_blank" rel="noopener noreferrer">' + esc(p.nombre) + '<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>'
+      var perfil = p.tapology || p.ufc;   // Tapology primero; UFC.com de respaldo
+      var nombre = perfil
+        ? '<a class="p-nombre" href="' + esc(perfil) + '" target="_blank" rel="noopener noreferrer" title="Perfil en ' + (p.tapology ? 'Tapology' : 'UFC.com') + '">' + esc(p.nombre) + '<span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>'
         : '<span class="p-nombre">' + esc(p.nombre) + '</span>';
       return '<li' + (p === destacado ? ' class="is-destacado"' : '') + '>' + nombre +
         (p.apodo ? '<span class="p-apodo">“' + esc(p.apodo) + '”</span>' : '') +

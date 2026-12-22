@@ -102,6 +102,7 @@ permalink: /laboratorio/mapa-ufc/
         (<span data-meta="revision">—</span>), que incluye a quienes pelearon en la empresa en los últimos dos años.
         Ciudad natal según el perfil de cada peleador en <a class="underline underline-offset-4 hover:text-white" href="https://www.ufc.com/athletes" target="_blank" rel="noopener noreferrer">UFC.com</a>;
         cuando no aparece, la de su artículo de Wikipedia. Coordenadas con <a class="underline underline-offset-4 hover:text-white" href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Nominatim</a> (OpenStreetMap).
+        Los nombres enlazan al perfil de cada peleador en <a class="underline underline-offset-4 hover:text-white" href="https://www.tapology.com/" target="_blank" rel="noopener noreferrer">Tapology</a>, según el identificador registrado en <a class="underline underline-offset-4 hover:text-white" href="https://www.wikidata.org/wiki/Property:P9728" target="_blank" rel="noopener noreferrer">Wikidata</a>; si no hay uno, a UFC.com.
         Continentes de <a class="underline underline-offset-4 hover:text-white" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>.
       </p>
       <p class="mt-4">Fecha de corte: <span class="text-white" data-meta="corte">—</span>. Los récords son profesionales de MMA (victorias-derrotas-empates).</p>
@@ -117,7 +118,7 @@ permalink: /laboratorio/mapa-ufc/
 </section>
 
 <style>
-:root { --ufc-oro: #d9a441; }
+:root { --ufc-rojo: #ef2b2d; }
 
 /* Composición: globo a la izquierda, texto y controles a la derecha; apilado en móvil */
 .ufc-layout {
@@ -150,7 +151,7 @@ permalink: /laboratorio/mapa-ufc/
 #ufc-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
 #ufc-canvas.is-arrastrando { cursor: grabbing; }
 #ufc-canvas.is-sobre-punto { cursor: pointer; }
-#ufc-canvas:focus-visible { outline: 1px dashed rgba(217,164,65,0.6); outline-offset: -1px; }
+#ufc-canvas:focus-visible { outline: 1px dashed rgba(239,43,45,0.7); outline-offset: -1px; }
 .ufc-estado {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #71717a; pointer-events: none;
@@ -159,12 +160,12 @@ permalink: /laboratorio/mapa-ufc/
 .ufc-tip {
   position: absolute; z-index: 5; pointer-events: none;
   transform: translate(-50%, calc(-100% - 14px));
-  background: #000; border: 1px solid rgba(217,164,65,0.5);
+  background: #000; border: 1px solid rgba(239,43,45,0.65);
   padding: 0.45rem 0.7rem; white-space: nowrap;
   font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fff;
 }
 .ufc-tip[hidden] { display: none; }
-.ufc-tip span { color: var(--ufc-oro); margin-left: 0.4rem; }
+.ufc-tip span { color: var(--ufc-rojo); margin-left: 0.4rem; }
 .ufc-zoom { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,0.15); }
 .ufc-zoom button { width: 2.25rem; height: 2.25rem; background: #000; color: #a1a1aa; font-size: 1.1rem; line-height: 1; transition: background .2s, color .2s; }
 .ufc-zoom button + button { border-top: 1px solid rgba(255,255,255,0.15); }
@@ -185,7 +186,7 @@ permalink: /laboratorio/mapa-ufc/
   transition: background .25s, color .25s, border-color .25s;
 }
 .ufc-pildora:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
-.ufc-pildora[aria-pressed="true"] { background: var(--ufc-oro); border-color: var(--ufc-oro); color: #000; }
+.ufc-pildora[aria-pressed="true"] { background: var(--ufc-rojo); border-color: var(--ufc-rojo); color: #fff; }
 .ufc-flecha {
   flex: 0 0 auto; width: 2.25rem; height: 2.25rem; display: flex; align-items: center; justify-content: center;
   border: 1px solid rgba(255,255,255,0.15); color: #a1a1aa; transition: background .2s, color .2s;
@@ -200,21 +201,21 @@ permalink: /laboratorio/mapa-ufc/
   font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
   transition: background .2s, color .2s;
 }
-.ufc-btn-blanco:hover { background: var(--ufc-oro); }
+.ufc-btn-blanco:hover { background: var(--ufc-rojo); color: #fff; }
 
 /* Ficha */
-.ufc-ficha { border: 1px solid rgba(217,164,65,0.45); background: #000; }
+.ufc-ficha { border: 1px solid rgba(239,43,45,0.6); background: #000; }
 .ufc-ficha[hidden] { display: none; }
 .ufc-ficha-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .ufc-ficha-head h2 { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.15; }
 .ufc-ficha-head p { margin-top: 0.35rem; font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: #71717a; }
-.ufc-ficha-head p b { color: var(--ufc-oro); font-weight: 700; }
+.ufc-ficha-head p b { color: var(--ufc-rojo); font-weight: 700; }
 .ufc-ficha-head button { color: #71717a; transition: color .2s; }
 .ufc-ficha-head button:hover { color: #fff; }
 .ufc-ficha-lista { max-height: 22rem; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
 .ufc-ficha-lista li { padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
 .ufc-ficha-lista li:last-child { border-bottom: 0; }
-.ufc-ficha-lista li.is-destacado { background: rgba(217,164,65,0.12); box-shadow: inset 2px 0 0 var(--ufc-oro); }
+.ufc-ficha-lista li.is-destacado { background: rgba(239,43,45,0.14); box-shadow: inset 2px 0 0 var(--ufc-rojo); }
 .ufc-ficha-lista .p-nombre { font-size: 14px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 0.35rem; }
 .ufc-ficha-lista a.p-nombre:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ufc-ficha-lista a.p-nombre .material-symbols-outlined { font-size: 14px; color: #52525b; }
@@ -248,7 +249,7 @@ permalink: /laboratorio/mapa-ufc/
 }
 .ufc-limpiar:not(:disabled):hover { background: #fff; color: #000; }
 .ufc-limpiar:disabled { color: #3f3f46; cursor: default; }
-.ufc-vacio { margin-top: 1rem; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ufc-oro); }
+.ufc-vacio { margin-top: 1rem; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ufc-rojo); }
 .ufc-vacio[hidden] { display: none; }
 
 .ufc-resultados {
