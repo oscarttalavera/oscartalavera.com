@@ -14,8 +14,9 @@
 - titulo: Mapa de peleadores UFC
   descripcion: Un mapa del mundo interactivo con cada peleador de UFC en su ciudad de origen. Para explorar por país, división o récord.
   tipo: mapa
-  estado: idea
+  estado: listo
   icono: public
+  url: /laboratorio/mapa-ufc/
 
 - titulo: Guía del MCU
   descripcion: Guía interactiva completa del Universo Cinematográfico de Marvel. Películas y series por fase, orden cronológico y de estreno, y cómo se conectan.
