@@ -20,8 +20,9 @@
 - titulo: Guía del MCU
   descripcion: Guía interactiva completa del Universo Cinematográfico de Marvel. Películas y series por fase, orden cronológico y de estreno, y cómo se conectan.
   tipo: guía
-  estado: idea
+  estado: listo
   icono: movie
+  url: /laboratorio/guia-mcu/
 
 - titulo: Colección Hot Wheels
   descripcion: Modelos a escala con historia. Vuelve en cuanto tenga una mejor forma de administrar la colección.
