@@ -50,6 +50,16 @@ permalink: /laboratorio/guia-mcu/
       </div>
     </div>
     <div class="mcu-control">
+      <span class="mcu-label" id="lbl-otros">Otros universos</span>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="button" role="switch" aria-checked="false" aria-labelledby="lbl-otros" aria-describedby="mcu-otros-ayuda" class="mcu-switch" id="mcu-otros">
+          <span class="mcu-switch-pista" aria-hidden="true"><span class="mcu-switch-bola"></span></span>
+          <span class="mcu-switch-txt">Incluir <span id="mcu-otros-cuenta">0</span> opcionales</span>
+        </button>
+        <span class="text-xs text-zinc-500 leading-relaxed max-w-md" id="mcu-otros-ayuda">X-Men de Fox, los Spider-Man de Sony y las series de Netflix que la Saga del Multiverso integró al MCU.</span>
+      </div>
+    </div>
+    <div class="mcu-control">
       <span class="mcu-label" id="lbl-fase">Fase</span>
       <div class="flex flex-wrap gap-2" role="group" aria-labelledby="lbl-fase" id="mcu-fases"></div>
     </div>
@@ -119,7 +129,7 @@ permalink: /laboratorio/guia-mcu/
       <div class="flex flex-wrap gap-2 mb-10" id="ficha-personajes"></div>
 
       <div id="ficha-conexiones-wrap">
-        <h3 class="mcu-label mb-4">Conexiones</h3>
+        <h3 class="mcu-label mb-4" id="ficha-conexiones-titulo">Conexiones</h3>
         <ul class="border-t border-white/10 mb-10" id="ficha-conexiones"></ul>
       </div>
 
@@ -137,11 +147,31 @@ permalink: /laboratorio/guia-mcu/
 </dialog>
 
 <style>
-#mcu-guia {
+#mcu-guia, .mcu-ficha {
   --f1: #b91c1c; --f2: #c2410c; --f3: #a16207;
   --f4: #15803d; --f5: #1d4ed8; --f6: #7e22ce;
+  --otros: #71717a;
+  --rayado: repeating-linear-gradient(135deg, #27272a 0 10px, #18181b 10px 20px);
 }
-.mcu-ficha { --f1: #b91c1c; --f2: #c2410c; --f3: #a16207; --f4: #15803d; --f5: #1d4ed8; --f6: #7e22ce; }
+
+/* Interruptor de otros universos */
+.mcu-switch { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #a1a1aa; padding: 0.35rem 0; }
+.mcu-switch:hover { color: #fff; }
+.mcu-switch-pista { width: 2.75rem; height: 1.5rem; border: 1px solid rgba(255,255,255,0.3); position: relative; flex: none; transition: background 0.2s ease, border-color 0.2s ease; }
+.mcu-switch-bola { position: absolute; top: 3px; left: 3px; width: calc(1.5rem - 8px); height: calc(1.5rem - 8px); background: #71717a; transition: transform 0.2s ease, background 0.2s ease; }
+.mcu-switch[aria-checked="true"] { color: #fff; }
+.mcu-switch[aria-checked="true"] .mcu-switch-pista { background: #fff; border-color: #fff; }
+.mcu-switch[aria-checked="true"] .mcu-switch-bola { background: #000; transform: translateX(1.25rem); }
+.mcu-btn--otros .dot, .mcu-leyenda i.otros, .mcu-grupo i.otros, .mcu-conexion i.otros { background: var(--rayado) !important; outline: 1px dashed #a1a1aa; outline-offset: -1px; }
+.mcu-barra-seg--otros > span { background: repeating-linear-gradient(135deg, #a1a1aa 0 4px, #52525b 4px 8px) !important; }
+
+/* Tarjetas de otros universos: rayado y borde punteado */
+.mcu-card.opcional { border-style: dashed; border-color: rgba(255,255,255,0.25); }
+.mcu-card.opcional .mcu-card-bloque { background: var(--rayado); color: #a1a1aa; }
+.mcu-card.opcional:hover { background: #e4e4e7; }
+.mcu-card-tag { align-self: flex-start; font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border: 1px dashed rgba(255,255,255,0.4); color: #d4d4d8; padding: 0.2rem 0.45rem; margin-bottom: 0.75rem; }
+.mcu-card:hover .mcu-card-tag { border-color: rgba(0,0,0,0.4); color: #27272a; }
+.mcu-ficha-banda.opcional { background: var(--rayado); color: #d4d4d8; border-bottom: 1px dashed rgba(255,255,255,0.3); }
 
 .mcu-control { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
 @media (min-width: 768px) { .mcu-control { grid-template-columns: 9rem 1fr; align-items: center; } }

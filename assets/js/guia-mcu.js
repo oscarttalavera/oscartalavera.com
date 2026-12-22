@@ -1,6 +1,8 @@
 /* ==========================================================================
    Guía del MCU — /laboratorio/guia-mcu/
    Lee /assets/data/mcu.json y arma la lista, los filtros y la ficha.
+   Los títulos con "opcional: true" vienen de otros universos de Marvel y solo
+   se muestran con el interruptor "Otros universos".
    Lo visto y las preferencias se guardan en localStorage.
    ========================================================================== */
 (function () {
@@ -9,12 +11,17 @@
   var KEY_VISTOS = 'ot-mcu-vistos';
   var KEY_PREFS = 'ot-mcu-prefs';
   var COLORES = { 1: 'var(--f1)', 2: 'var(--f2)', 3: 'var(--f3)', 4: 'var(--f4)', 5: 'var(--f5)', 6: 'var(--f6)' };
+  var COLOR_OTROS = 'var(--otros)';
 
   var $ = function (id) { return document.getElementById(id); };
-  var datos, porId = {}, ordenEstreno = [], ordenCrono = [], refs = {};
+  var datos, porId = {}, refs = {}, mcu = [], ordenEstreno = [], ordenCrono = [], inicioFase = {};
   var vistos = new Set(leer(KEY_VISTOS, []));
-  var prefs = Object.assign({ orden: 'estreno' }, leer(KEY_PREFS, {}));
-  var estado = { orden: prefs.orden === 'crono' ? 'crono' : 'estreno', fase: 'todas', tipo: 'todos', personaje: '', mostrar: 'todos' };
+  var prefs = Object.assign({ orden: 'estreno', otros: false }, leer(KEY_PREFS, {}));
+  var estado = {
+    orden: prefs.orden === 'crono' ? 'crono' : 'estreno',
+    otros: prefs.otros === true,
+    fase: 'todas', tipo: 'todos', personaje: '', mostrar: 'todos'
+  };
   var fichaActual = null;
 
   /* ---------- almacenamiento ---------- */
@@ -24,6 +31,7 @@
   function guardar(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* modo privado o sin espacio */ }
   }
+  function guardarPrefs() { prefs.orden = estado.orden; prefs.otros = estado.otros; guardar(KEY_PREFS, prefs); }
 
   /* ---------- utilidades ---------- */
   function el(tag, cls, txt) {
@@ -43,8 +51,24 @@
     return d.toLocaleDateString('es-MX', opts || { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function lista() { return estado.orden === 'crono' ? ordenCrono : ordenEstreno; }
-  function posicion(t, orden) { return (orden === 'crono' ? ordenCrono : ordenEstreno).indexOf(t) + 1; }
+  function color(t) { return t.opcional ? COLOR_OTROS : COLORES[t.fase]; }
+  function visible(t) { return !t.opcional || estado.otros; }
+  /* Títulos que cuentan con el interruptor actual */
+  function base() { return datos.titulos.filter(visible); }
+  function lista() { return (estado.orden === 'crono' ? ordenCrono : ordenEstreno).filter(visible); }
+  /* Número del título: solo los del MCU llevan número (así no cambia al prender el interruptor) */
+  function posicion(t, orden) {
+    if (t.opcional) return null;
+    return (orden === 'crono' ? ordenCrono : ordenEstreno).filter(function (x) { return !x.opcional; }).indexOf(t) + 1;
+  }
+  function numero(t, orden) { return t.opcional ? '+' : pad(posicion(t, orden)); }
+  /* Fase en la que cae un título por su fecha (para ubicar los opcionales en el orden de estreno) */
+  function grupoEstreno(t) {
+    if (!t.opcional) return t.fase;
+    var g = 0;
+    Object.keys(inicioFase).forEach(function (f) { if (inicioFase[f] <= t.estreno && +f > g) g = +f; });
+    return g;
+  }
 
   /* ---------- carga ---------- */
   fetch('/assets/data/mcu.json')
@@ -57,94 +81,126 @@
   function iniciar(d) {
     datos = d;
     d.titulos.forEach(function (t) { porId[t.id] = t; refs[t.id] = []; });
-    // Quitar vistos de ids que ya no existan
     vistos.forEach(function (id) { if (!porId[id]) vistos.delete(id); });
     d.titulos.forEach(function (t) {
       t.conexiones.forEach(function (c) { refs[c.id].push({ id: t.id, nota: c.nota }); });
     });
-    ordenEstreno = d.titulos.slice().sort(function (a, b) { return a.estreno < b.estreno ? -1 : a.estreno > b.estreno ? 1 : 0; });
+    mcu = d.titulos.filter(function (t) { return !t.opcional; });
+    mcu.forEach(function (t) {
+      if (!inicioFase[t.fase] || t.estreno < inicioFase[t.fase]) inicioFase[t.fase] = t.estreno;
+    });
+    // Estreno: por fase y luego por fecha; los opcionales caen en la fase vigente cuando se estrenaron
+    ordenEstreno = d.titulos.slice().sort(function (a, b) {
+      return (grupoEstreno(a) - grupoEstreno(b)) || (a.estreno < b.estreno ? -1 : a.estreno > b.estreno ? 1 : 0);
+    });
     ordenCrono = d.titulos.slice().sort(function (a, b) { return a.crono - b.crono; });
 
     $('mcu-corte').textContent = fecha(d.corte);
-    $('mcu-total').textContent = d.titulos.length;
     $('mcu-nota').textContent = d.nota;
+    $('mcu-otros-cuenta').textContent = d.titulos.length - mcu.length;
 
     construirFiltros();
-    construirBarra();
     conectarEventos();
     render();
     abrirDesdeHash();
   }
 
-  /* ---------- filtros ---------- */
-  function boton(attr, valor, texto, cuenta, color) {
+  /* ---------- filtros (se rehacen al cambiar el interruptor) ---------- */
+  function boton(attr, valor, texto, cuenta, colorDot) {
     var b = el('button', 'mcu-btn');
     b.type = 'button';
     b.setAttribute('data-' + attr, valor);
-    if (color) { var dot = el('i', 'dot'); dot.style.background = color; b.appendChild(dot); }
+    if (colorDot) { var dot = el('i', 'dot'); dot.style.background = colorDot; b.appendChild(dot); }
     b.appendChild(document.createTextNode(texto));
     if (cuenta != null) b.appendChild(el('span', 'count', String(cuenta)));
     return b;
   }
 
   function construirFiltros() {
+    var titulos = base();
     var fases = $('mcu-fases'), tipos = $('mcu-tipos'), sel = $('mcu-personaje');
-    fases.appendChild(boton('fase', 'todas', 'Todas', datos.titulos.length));
+    fases.textContent = ''; tipos.textContent = '';
+
+    fases.appendChild(boton('fase', 'todas', 'Todas', titulos.length));
     Object.keys(datos.fases).forEach(function (f) {
-      var n = datos.titulos.filter(function (t) { return String(t.fase) === f; }).length;
+      var n = mcu.filter(function (t) { return String(t.fase) === f; }).length;
       fases.appendChild(boton('fase', f, f, n, COLORES[f]));
     });
-    tipos.appendChild(boton('tipo', 'todos', 'Todos', datos.titulos.length));
+    if (estado.otros) {
+      var b = boton('fase', 'otros', 'Otros universos', datos.titulos.length - mcu.length, COLOR_OTROS);
+      b.classList.add('mcu-btn--otros');
+      fases.appendChild(b);
+    }
+
+    tipos.appendChild(boton('tipo', 'todos', 'Todos', titulos.length));
     Object.keys(datos.tipos).forEach(function (k) {
-      var n = datos.titulos.filter(function (t) { return t.tipo === k; }).length;
+      var n = titulos.filter(function (t) { return t.tipo === k; }).length;
       if (n) tipos.appendChild(boton('tipo', k, datos.tipos[k], n));
     });
 
-    // Personajes ordenados por número de apariciones
+    // Personajes de los títulos visibles, ordenados por número de apariciones
     var cuenta = {};
-    datos.titulos.forEach(function (t) { t.personajes.forEach(function (p) { cuenta[p] = (cuenta[p] || 0) + 1; }); });
-    Object.keys(datos.personajes)
+    titulos.forEach(function (t) { t.personajes.forEach(function (p) { cuenta[p] = (cuenta[p] || 0) + 1; }); });
+    while (sel.options.length > 1) sel.remove(1);
+    Object.keys(cuenta)
       .sort(function (a, b) { return cuenta[b] - cuenta[a] || datos.personajes[a].localeCompare(datos.personajes[b], 'es'); })
       .forEach(function (p) {
-        var o = el('option', null, datos.personajes[p] + ' (' + (cuenta[p] || 0) + ')');
+        var o = el('option', null, datos.personajes[p] + ' (' + cuenta[p] + ')');
         o.value = p;
         sel.appendChild(o);
       });
+
+    // Si un filtro ya no tiene sentido con el interruptor actual, se suelta
+    if (estado.fase === 'otros' && !estado.otros) estado.fase = 'todas';
+    if (estado.personaje && !cuenta[estado.personaje]) estado.personaje = '';
+    if (estado.tipo !== 'todos' && !titulos.some(function (t) { return t.tipo === estado.tipo; })) estado.tipo = 'todos';
+
+    construirBarra();
+  }
+
+  function gruposBarra() {
+    var g = Object.keys(datos.fases).map(function (f) {
+      return { id: f, nombre: datos.fases[f], color: COLORES[f], titulos: mcu.filter(function (t) { return String(t.fase) === f; }) };
+    });
+    if (estado.otros) g.push({ id: 'otros', nombre: 'Otros universos', color: COLOR_OTROS, titulos: datos.titulos.filter(function (t) { return t.opcional; }) });
+    return g;
   }
 
   function construirBarra() {
     var barra = $('mcu-barra'), ley = $('mcu-barra-leyenda');
-    Object.keys(datos.fases).forEach(function (f) {
-      var n = datos.titulos.filter(function (t) { return String(t.fase) === f; }).length;
-      var seg = el('div', 'mcu-barra-seg');
-      seg.style.flex = n + ' 1 0';
+    barra.textContent = ''; ley.textContent = '';
+    gruposBarra().forEach(function (g) {
+      var seg = el('div', 'mcu-barra-seg' + (g.id === 'otros' ? ' mcu-barra-seg--otros' : ''));
+      seg.style.flex = g.titulos.length + ' 1 0';
       var fill = el('span');
-      fill.style.background = COLORES[f];
+      fill.style.background = g.color;
       fill.style.width = '0%';
-      fill.setAttribute('data-barra', f);
+      fill.setAttribute('data-barra', g.id);
       seg.appendChild(fill);
       barra.appendChild(seg);
 
       var l = el('span', 'mcu-leyenda');
-      var i = el('i'); i.style.background = COLORES[f];
+      var i = el('i' , g.id === 'otros' ? 'otros' : null); i.style.background = g.color;
       l.appendChild(i);
-      l.appendChild(el('span', null, datos.fases[f]));
-      var c = el('span', null, ''); c.setAttribute('data-leyenda', f);
+      l.appendChild(el('span', null, g.nombre));
+      var c = el('span'); c.setAttribute('data-leyenda', g.id);
       l.appendChild(c);
       ley.appendChild(l);
     });
   }
 
   function actualizarProgreso() {
-    var total = datos.titulos.length, v = vistos.size;
+    var titulos = base();
+    var total = titulos.length;
+    var v = titulos.filter(function (t) { return vistos.has(t.id); }).length;
     $('mcu-vistos').textContent = v;
+    $('mcu-total').textContent = total;
     $('mcu-pct').textContent = Math.round((v / total) * 100) + '%';
-    $('mcu-reset').hidden = v === 0;
-    Object.keys(datos.fases).forEach(function (f) {
-      var de = datos.titulos.filter(function (t) { return String(t.fase) === f; });
-      var vf = de.filter(function (t) { return vistos.has(t.id); }).length;
-      document.querySelector('[data-barra="' + f + '"]').style.width = (de.length ? (vf / de.length) * 100 : 0) + '%';
-      document.querySelector('[data-leyenda="' + f + '"]').textContent = vf + '/' + de.length;
+    $('mcu-reset').hidden = vistos.size === 0;
+    gruposBarra().forEach(function (g) {
+      var vf = g.titulos.filter(function (t) { return vistos.has(t.id); }).length;
+      document.querySelector('[data-barra="' + g.id + '"]').style.width = (g.titulos.length ? (vf / g.titulos.length) * 100 : 0) + '%';
+      document.querySelector('[data-leyenda="' + g.id + '"]').textContent = vf + '/' + g.titulos.length;
     });
   }
 
@@ -153,8 +209,15 @@
     $('mcu-orden').addEventListener('click', function (e) {
       var b = e.target.closest('[data-orden]'); if (!b) return;
       estado.orden = b.getAttribute('data-orden');
-      prefs.orden = estado.orden; guardar(KEY_PREFS, prefs);
+      guardarPrefs();
       render();
+    });
+    $('mcu-otros').addEventListener('click', function () {
+      estado.otros = !estado.otros;
+      guardarPrefs();
+      construirFiltros();
+      render();
+      if (fichaActual) pintarFicha(fichaActual);
     });
     $('mcu-fases').addEventListener('click', function (e) {
       var b = e.target.closest('[data-fase]'); if (!b) return;
@@ -181,7 +244,6 @@
       render(); if (fichaActual) pintarFicha(fichaActual);
     });
 
-    // Lista: abrir ficha o marcar visto (delegado)
     $('mcu-lista').addEventListener('click', function (e) {
       var v = e.target.closest('[data-visto]');
       if (v) { alternarVisto(v.getAttribute('data-visto')); return; }
@@ -189,7 +251,6 @@
       if (a) abrirFicha(a.getAttribute('data-abrir'));
     });
 
-    // Ficha
     var dlg = $('mcu-ficha');
     $('ficha-cerrar').addEventListener('click', cerrarFicha);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) cerrarFicha(); });
@@ -199,8 +260,14 @@
     $('ficha-next').addEventListener('click', function () { moverFicha(1); });
     $('ficha-personajes').addEventListener('click', function (e) {
       var b = e.target.closest('[data-personaje]'); if (!b) return;
-      estado.personaje = b.getAttribute('data-personaje');
+      var p = b.getAttribute('data-personaje');
+      // Si el personaje solo existe en otros universos, se prende el interruptor
+      if (!estado.otros && !mcu.some(function (t) { return t.personajes.indexOf(p) !== -1; })) {
+        estado.otros = true; guardarPrefs();
+      }
       estado.fase = 'todas'; estado.tipo = 'todos'; estado.mostrar = 'todos';
+      construirFiltros();
+      estado.personaje = p;
       cerrarFicha(); render();
       $('mcu-controles').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -219,7 +286,9 @@
 
   /* ---------- render de la lista ---------- */
   function filtrar(t) {
-    if (estado.fase !== 'todas' && String(t.fase) !== estado.fase) return false;
+    if (!visible(t)) return false;
+    if (estado.fase === 'otros') { if (!t.opcional) return false; }
+    else if (estado.fase !== 'todas' && (t.opcional || String(t.fase) !== estado.fase)) return false;
     if (estado.tipo !== 'todos' && t.tipo !== estado.tipo) return false;
     if (estado.personaje && t.personajes.indexOf(estado.personaje) === -1) return false;
     if (estado.mostrar === 'vistos' && !vistos.has(t.id)) return false;
@@ -233,11 +302,29 @@
     });
   }
 
+  function encabezado(g) {
+    var div = el('div', 'mcu-grupo');
+    var i = el('i');
+    if (g === 0) {
+      i.className = 'otros'; i.style.background = COLOR_OTROS;
+      div.appendChild(i);
+      div.appendChild(el('h2', null, 'Antes del MCU'));
+      div.appendChild(el('span', null, 'Otros universos'));
+    } else {
+      i.style.background = COLORES[g];
+      div.appendChild(i);
+      div.appendChild(el('h2', null, datos.fases[g]));
+      div.appendChild(el('span', null, datos.sagas[g <= 3 ? 'infinito' : 'multiverso']));
+    }
+    return div;
+  }
+
   function render(conservarFoco) {
     marcarBotones('mcu-orden', 'orden', estado.orden);
     marcarBotones('mcu-fases', 'fase', estado.fase);
     marcarBotones('mcu-tipos', 'tipo', estado.tipo);
     marcarBotones('mcu-estado', 'estado', estado.mostrar);
+    $('mcu-otros').setAttribute('aria-checked', estado.otros ? 'true' : 'false');
     var sel = $('mcu-personaje');
     sel.value = estado.personaje;
     sel.classList.toggle('activo', !!estado.personaje);
@@ -251,14 +338,9 @@
     var grupoActual = null;
 
     items.forEach(function (t) {
-      if (estado.orden === 'estreno' && t.fase !== grupoActual) {
-        grupoActual = t.fase;
-        var g = el('div', 'mcu-grupo');
-        var i = el('i'); i.style.background = COLORES[t.fase];
-        g.appendChild(i);
-        g.appendChild(el('h2', null, datos.fases[t.fase]));
-        g.appendChild(el('span', null, datos.sagas[t.saga]));
-        frag.appendChild(g);
+      if (estado.orden === 'estreno') {
+        var g = grupoEstreno(t);
+        if (g !== grupoActual) { grupoActual = g; frag.appendChild(encabezado(g)); }
       }
       frag.appendChild(tarjeta(t));
     });
@@ -269,7 +351,7 @@
     var filtrado = estado.fase !== 'todas' || estado.tipo !== 'todos' || estado.personaje || estado.mostrar !== 'todos';
     $('mcu-limpiar').hidden = !filtrado;
     var txt = items.length + (items.length === 1 ? ' título' : ' títulos');
-    if (filtrado) txt += ' de ' + datos.titulos.length;
+    if (filtrado) txt += ' de ' + base().length;
     txt += ' · Orden ' + (estado.orden === 'crono' ? 'cronológico' : 'de estreno');
     $('mcu-resultado').textContent = txt;
 
@@ -279,25 +361,32 @@
 
   function tarjeta(t) {
     var visto = vistos.has(t.id);
-    var art = el('article', 'mcu-card' + (visto ? ' visto' : ''));
+    var art = el('article', 'mcu-card' + (visto ? ' visto' : '') + (t.opcional ? ' opcional' : ''));
 
     var bloque = el('div', 'mcu-card-bloque');
-    bloque.style.background = COLORES[t.fase];
-    bloque.appendChild(el('span', 'mcu-card-num', pad(posicion(t, estado.orden))));
+    if (!t.opcional) bloque.style.background = COLORES[t.fase];
+    bloque.appendChild(el('span', 'mcu-card-num', numero(t, estado.orden)));
     bloque.appendChild(el('span', 'mcu-card-anio', t.estreno.slice(0, 4)));
     art.appendChild(bloque);
 
     var cuerpo = el('div', 'mcu-card-cuerpo');
-    cuerpo.appendChild(el('span', 'mcu-card-meta', datos.tipos[t.tipo] + ' · Fase ' + t.fase));
+    if (t.opcional) {
+      var tag = el('span', 'mcu-card-tag', 'Otro universo');
+      cuerpo.appendChild(tag);
+      cuerpo.appendChild(el('span', 'mcu-card-meta', datos.tipos[t.tipo] + ' · ' + t.universo));
+    } else {
+      cuerpo.appendChild(el('span', 'mcu-card-meta', datos.tipos[t.tipo] + ' · Fase ' + t.fase));
+    }
     cuerpo.appendChild(el('h3', 'mcu-card-titulo', t.titulo));
     if (t.original !== t.titulo) cuerpo.appendChild(el('span', 'mcu-card-orig', t.original));
-    if (estado.orden === 'crono') cuerpo.appendChild(el('span', 'mcu-card-amb', t.ambientada));
+    if (t.opcional) cuerpo.appendChild(el('span', 'mcu-card-amb', t.integracion));
+    else if (estado.orden === 'crono') cuerpo.appendChild(el('span', 'mcu-card-amb', t.ambientada));
     art.appendChild(cuerpo);
 
     var abrir = el('button', 'mcu-card-abrir');
     abrir.type = 'button';
     abrir.setAttribute('data-abrir', t.id);
-    abrir.appendChild(el('span', 'sr-only', 'Ver ficha: ' + t.titulo));
+    abrir.appendChild(el('span', 'sr-only', 'Ver ficha: ' + t.titulo + (t.opcional ? ' (otro universo)' : '')));
     art.appendChild(abrir);
 
     var v = el('button', 'mcu-card-visto');
@@ -353,20 +442,22 @@
 
   function moverFicha(paso) {
     if (!fichaActual) return;
-    var l = lista(), i = l.indexOf(fichaActual) + paso;
-    if (l[i]) abrirFicha(l[i].id);
+    var l = lista(), i = l.indexOf(fichaActual);
+    if (i === -1) return;
+    if (l[i + paso]) abrirFicha(l[i + paso].id);
   }
 
   function filaConexion(id, nota) {
     var t = porId[id];
     var li = el('li');
-    var b = el('button', 'mcu-conexion');
+    var b = el('button', 'mcu-conexion' + (t.opcional ? ' opcional' : ''));
     b.type = 'button';
     b.setAttribute('data-ir', id);
-    var i = el('i'); i.style.background = COLORES[t.fase];
+    var i = el('i', t.opcional ? 'otros' : null); i.style.background = color(t);
     b.appendChild(i);
     var txt = el('span');
     var s = el('strong', null, t.titulo);
+    if (t.opcional) s.appendChild(el('span', 'visto-tag', 'Otro universo'));
     if (vistos.has(id)) s.appendChild(el('span', 'visto-tag', 'Visto'));
     txt.appendChild(s);
     txt.appendChild(el('small', null, nota + ' · ' + t.estreno.slice(0, 4)));
@@ -378,9 +469,11 @@
 
   function pintarFicha(t) {
     var visto = vistos.has(t.id);
-    $('ficha-banda').style.background = COLORES[t.fase];
-    $('ficha-kicker').textContent = datos.fases[t.fase] + ' · ' + datos.sagas[t.saga];
-    $('ficha-num').textContent = pad(posicion(t, estado.orden));
+    var banda = $('ficha-banda');
+    banda.classList.toggle('opcional', !!t.opcional);
+    banda.style.background = t.opcional ? '' : COLORES[t.fase];
+    $('ficha-kicker').textContent = t.opcional ? 'Otro universo · Opcional' : datos.fases[t.fase] + ' · ' + datos.sagas[t.saga];
+    $('ficha-num').textContent = numero(t, estado.orden);
     $('ficha-titulo').textContent = t.titulo;
     $('ficha-original').textContent = t.original !== t.titulo ? t.original : '';
     $('ficha-original').hidden = t.original === t.titulo;
@@ -390,16 +483,23 @@
     bv.setAttribute('aria-pressed', visto ? 'true' : 'false');
     $('ficha-visto-txt').textContent = visto ? 'Visto' : 'Marcar como visto';
 
-    var dl = $('ficha-datos'); dl.textContent = '';
-    [
+    var filas = t.opcional ? [
       ['Tipo', datos.tipos[t.tipo]],
       ['Estreno', fecha(t.estreno)],
-      ['Orden de estreno', '#' + posicion(t, 'estreno') + ' de ' + ordenEstreno.length],
-      ['Orden cronológico', '#' + posicion(t, 'crono') + ' de ' + ordenCrono.length],
+      ['Universo', t.universo],
+      ['Ambientada', t.ambientada],
+      ['Cómo se conecta con el MCU', t.integracion, true]
+    ] : [
+      ['Tipo', datos.tipos[t.tipo]],
+      ['Estreno', fecha(t.estreno)],
+      ['Orden de estreno', '#' + posicion(t, 'estreno') + ' de ' + mcu.length],
+      ['Orden cronológico', '#' + posicion(t, 'crono') + ' de ' + mcu.length],
       ['Ambientada', t.ambientada],
       ['Saga', datos.sagas[t.saga]]
-    ].forEach(function (par) {
-      var d = el('div');
+    ];
+    var dl = $('ficha-datos'); dl.textContent = '';
+    filas.forEach(function (par) {
+      var d = el('div', par[2] ? 'col-span-2' : null);
       d.appendChild(el('dt', null, par[0]));
       d.appendChild(el('dd', null, par[1]));
       dl.appendChild(d);
@@ -415,19 +515,21 @@
     });
 
     var cx = $('ficha-conexiones'); cx.textContent = '';
-    t.conexiones.forEach(function (c) { cx.appendChild(filaConexion(c.id, c.nota)); });
-    $('ficha-conexiones-wrap').hidden = !t.conexiones.length;
+    var propias = t.conexiones.filter(function (c) { return visible(porId[c.id]) || t.opcional; });
+    propias.forEach(function (c) { cx.appendChild(filaConexion(c.id, c.nota)); });
+    $('ficha-conexiones-wrap').hidden = !propias.length;
+    $('ficha-conexiones-titulo').textContent = t.opcional ? 'Dónde aparece en el MCU' : 'Conexiones';
 
-    // Títulos que apuntan a este y que no están ya en sus conexiones
-    var propias = t.conexiones.map(function (c) { return c.id; });
-    var rs = refs[t.id].filter(function (r) { return propias.indexOf(r.id) === -1; });
+    // Títulos que apuntan a este (solo los visibles) y que no están ya en sus conexiones
+    var ids = t.conexiones.map(function (c) { return c.id; });
+    var rs = refs[t.id].filter(function (r) { return ids.indexOf(r.id) === -1 && visible(porId[r.id]); });
     var rl = $('ficha-refs'); rl.textContent = '';
     rs.sort(function (a, b) { return porId[a.id].crono - porId[b.id].crono; })
       .forEach(function (r) { rl.appendChild(filaConexion(r.id, r.nota)); });
     $('ficha-refs-wrap').hidden = !rs.length;
 
     var l = lista(), i = l.indexOf(t);
-    var prev = l[i - 1], next = l[i + 1];
+    var prev = i > 0 ? l[i - 1] : null, next = i !== -1 ? l[i + 1] : null;
     $('ficha-prev').disabled = !prev;
     $('ficha-next').disabled = !next;
     $('ficha-prev-txt').textContent = prev ? prev.titulo : 'Anterior';

@@ -1,6 +1,6 @@
 {
- "corte": "2026-12-21",
- "nota": "Incluye películas, series, especiales y animación de Marvel Studios dentro de la continuidad del MCU. El orden cronológico es aproximado y sigue la línea temporal oficial; las historias de otros universos se ubican junto a las que las conectan.",
+ "corte": "2026-12-22",
+ "nota": "Incluye películas, series, especiales y animación de Marvel Studios dentro de la continuidad del MCU. El orden cronológico es aproximado y sigue la línea temporal oficial; las historias de otros universos se ubican junto a las que las conectan. Los títulos de otros universos (X-Men de Fox, los Spider-Man de Sony, las series de Netflix y otros) son opcionales: no son parte del MCU, pero la Saga del Multiverso los integró con personajes o cameos.",
  "fases": {
   "1": "Fase 1",
   "2": "Fase 2",
@@ -88,6 +88,29 @@
   "bob": "Bob / Sentry",
   "xmen": "Los X-Men",
   "red-skull": "Red Skull",
+  "vulture": "Adrian Toomes / Buitre",
+  "xavier": "Charles Xavier / Profesor X",
+  "magneto": "Magneto",
+  "cyclops": "Scott Summers / Cíclope",
+  "beast": "Hank McCoy / Bestia",
+  "nightcrawler": "Kurt Wagner / Rondador Nocturno",
+  "mystique": "Mystique",
+  "gambit": "Remy LeBeau / Gambito",
+  "x23": "Laura / X-23",
+  "elektra": "Elektra",
+  "blade": "Blade",
+  "johnny": "Johnny Storm / Antorcha Humana",
+  "jessica": "Jessica Jones",
+  "peter-tobey": "Peter Parker (Tobey Maguire)",
+  "peter-andrew": "Peter Parker (Andrew Garfield)",
+  "goblin": "Norman Osborn / Duende Verde",
+  "doc-ock": "Otto Octavius / Doctor Octopus",
+  "sandman": "Sandman",
+  "lizard": "Lagarto",
+  "electro": "Electro",
+  "venom": "Eddie Brock / Venom",
+  "morbius": "Michael Morbius",
+  "miles": "Miles Morales",
   "hela": "Hela",
   "namor": "Namor",
   "billy": "Billy / Wiccan",
@@ -709,7 +732,8 @@
    "personajes": [
     "peter",
     "iron-man",
-    "mj"
+    "mj",
+    "vulture"
    ],
    "conexiones": [
     {
@@ -1111,6 +1135,145 @@
    ]
   },
   {
+   "id": "spider-man-2002",
+   "titulo": "El Hombre Araña",
+   "original": "Spider-Man",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Spider-Man de Sam Raimi (Sony)",
+   "integracion": "El Peter de Tobey Maguire y el Duende Verde cruzan a Sin camino a casa",
+   "estreno": "2002-05-03",
+   "crono": 33,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Un estudiante gana poderes de araña tras una picadura y enfrenta al Duende Verde.",
+   "personajes": [
+    "peter-tobey",
+    "goblin"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Peter Parker y Norman Osborn llegan por el hechizo de Strange"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-2004",
+   "titulo": "El Hombre Araña 2",
+   "original": "Spider-Man 2",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Spider-Man de Sam Raimi (Sony)",
+   "integracion": "Doctor Octopus llega a Sin camino a casa desde esta película",
+   "estreno": "2004-06-30",
+   "crono": 34,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Peter duda de seguir siendo héroe mientras un científico se fusiona con sus brazos mecánicos.",
+   "personajes": [
+    "peter-tobey",
+    "doc-ock"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Otto Octavius llega justo desde su final"
+    }
+   ]
+  },
+  {
+   "id": "spider-man-2007",
+   "titulo": "El Hombre Araña 3",
+   "original": "Spider-Man 3",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Spider-Man de Sam Raimi (Sony)",
+   "integracion": "Sandman llega a Sin camino a casa; Peter recuerda lo vivido aquí",
+   "estreno": "2007-05-04",
+   "crono": 35,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Un simbionte alienígena saca lo peor de Peter mientras enfrenta a varios villanos.",
+   "personajes": [
+    "peter-tobey",
+    "sandman",
+    "venom"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Regresan Sandman y el Peter de Tobey Maguire"
+    }
+   ]
+  },
+  {
+   "id": "amazing-spider-man",
+   "titulo": "El sorprendente Hombre Araña",
+   "original": "The Amazing Spider-Man",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "The Amazing Spider-Man de Marc Webb (Sony)",
+   "integracion": "El Peter de Andrew Garfield y el Lagarto cruzan a Sin camino a casa",
+   "estreno": "2012-07-03",
+   "crono": 36,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Peter investiga la desaparición de sus padres y enfrenta al Lagarto.",
+   "personajes": [
+    "peter-andrew",
+    "lizard"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Peter Parker y Curt Connors llegan al MCU"
+    }
+   ]
+  },
+  {
+   "id": "amazing-spider-man-2",
+   "titulo": "El sorprendente Hombre Araña 2: La amenaza de Electro",
+   "original": "The Amazing Spider-Man 2",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "The Amazing Spider-Man de Marc Webb (Sony)",
+   "integracion": "Electro llega a Sin camino a casa; el duelo de Peter por Gwen pesa en su historia",
+   "estreno": "2014-05-02",
+   "crono": 37,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Peter enfrenta a Electro y al nuevo Duende Verde mientras intenta proteger a Gwen.",
+   "personajes": [
+    "peter-andrew",
+    "electro",
+    "goblin"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Regresan Electro y el Peter de Andrew Garfield"
+    }
+   ]
+  },
+  {
+   "id": "venom-2",
+   "titulo": "Venom: Carnage liberado",
+   "original": "Venom: Let There Be Carnage",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Universo Spider-Man de Sony",
+   "integracion": "La escena poscréditos lleva a Eddie Brock al MCU",
+   "estreno": "2021-10-01",
+   "crono": 38,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Eddie Brock y Venom enfrentan a Cletus Kasady, convertido en Carnage.",
+   "personajes": [
+    "venom"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Eddie aparece en un bar del MCU y deja un rastro del simbionte"
+    }
+   ]
+  },
+  {
    "id": "spider-man-3",
    "titulo": "Spider-Man: Sin camino a casa",
    "original": "Spider-Man: No Way Home",
@@ -1118,14 +1281,22 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2021-12-17",
-   "crono": 33,
+   "crono": 39,
    "ambientada": "2024",
    "sinopsis": "Con su identidad expuesta, Peter pide ayuda a Strange y abre la puerta al multiverso.",
    "personajes": [
     "peter",
     "strange",
     "mj",
-    "wong"
+    "wong",
+    "peter-tobey",
+    "peter-andrew",
+    "goblin",
+    "doc-ock",
+    "electro",
+    "lizard",
+    "sandman",
+    "venom"
    ],
    "conexiones": [
     {
@@ -1143,6 +1314,81 @@
    ]
   },
   {
+   "id": "venom-3",
+   "titulo": "Venom: El último baile",
+   "original": "Venom: The Last Dance",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Universo Spider-Man de Sony",
+   "integracion": "Arranca con Eddie de vuelta de su paso por el MCU",
+   "estreno": "2024-10-25",
+   "crono": 40,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Eddie y Venom huyen de su propio gobierno y de una amenaza alienígena.",
+   "personajes": [
+    "venom"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Continúa tras el regreso de Eddie a su universo"
+    }
+   ]
+  },
+  {
+   "id": "morbius",
+   "titulo": "Morbius",
+   "original": "Morbius",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Universo Spider-Man de Sony",
+   "integracion": "El Buitre del MCU aparece en su universo tras el hechizo",
+   "estreno": "2022-04-01",
+   "crono": 41,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Un científico se cura de una enfermedad rara con un tratamiento que lo vuelve vampiro.",
+   "personajes": [
+    "morbius",
+    "vulture"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-1",
+     "nota": "Adrian Toomes, el Buitre de De regreso a casa"
+    },
+    {
+     "id": "spider-man-3",
+     "nota": "El hechizo de Strange lo desplaza de universo"
+    }
+   ]
+  },
+  {
+   "id": "spider-verso-2",
+   "titulo": "Spider-Man: A través del Spider-Verso",
+   "original": "Spider-Man: Across the Spider-Verse",
+   "tipo": "animacion",
+   "opcional": true,
+   "universo": "Spider-Verso animado de Sony",
+   "integracion": "Cita los eventos de Sin camino a casa y muestra a un personaje de De regreso a casa",
+   "estreno": "2023-06-02",
+   "crono": 42,
+   "ambientada": "Multiverso animado",
+   "sinopsis": "Miles Morales viaja por el multiverso y choca con una sociedad de Spider-People.",
+   "personajes": [
+    "miles"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Miguel O'Hara menciona al Doctor Strange y al Spider-Man del MCU"
+    },
+    {
+     "id": "spider-man-1",
+     "nota": "Aparece el Aaron Davis de Donald Glover"
+    }
+   ]
+  },
+  {
    "id": "doctor-strange-2",
    "titulo": "Doctor Strange en el multiverso de la locura",
    "original": "Doctor Strange in the Multiverse of Madness",
@@ -1150,13 +1396,14 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-05-06",
-   "crono": 34,
+   "crono": 43,
    "ambientada": "2024",
    "sinopsis": "Strange protege a una joven capaz de viajar entre universos de una amenaza inesperada.",
    "personajes": [
     "strange",
     "wanda",
-    "wong"
+    "wong",
+    "xavier"
    ],
    "conexiones": [
     {
@@ -1177,7 +1424,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2021-11-24",
-   "crono": 35,
+   "crono": 44,
    "ambientada": "Diciembre de 2024",
    "sinopsis": "Clint y la joven arquera Kate Bishop enfrentan enemigos del pasado en Navidad.",
    "personajes": [
@@ -1210,7 +1457,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2024-01-09",
-   "crono": 36,
+   "crono": 45,
    "ambientada": "2025",
    "sinopsis": "Maya Lopez regresa a su pueblo natal y enfrenta su pasado con el crimen organizado.",
    "personajes": [
@@ -1237,7 +1484,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-03-30",
-   "crono": 37,
+   "crono": 46,
    "ambientada": "2025",
    "sinopsis": "Un hombre con identidades disociadas se ve envuelto en un conflicto entre dioses egipcios.",
    "personajes": [
@@ -1253,7 +1500,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-11-11",
-   "crono": 38,
+   "crono": 47,
    "ambientada": "2025",
    "sinopsis": "Wakanda guarda luto por su rey mientras surge una nación submarina poderosa.",
    "personajes": [
@@ -1282,7 +1529,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-08-18",
-   "crono": 39,
+   "crono": 48,
    "ambientada": "2025",
    "sinopsis": "Una abogada adquiere los poderes de su primo Bruce y se especializa en casos sobrehumanos.",
    "personajes": [
@@ -1310,7 +1557,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-06-08",
-   "crono": 40,
+   "crono": 49,
    "ambientada": "2025",
    "sinopsis": "Una adolescente fanática de Capitana Marvel descubre poderes ligados a su herencia familiar.",
    "personajes": [
@@ -1331,7 +1578,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-07-08",
-   "crono": 41,
+   "crono": 50,
    "ambientada": "2025",
    "sinopsis": "Thor busca paz interior pero debe enfrentar a un asesino de dioses.",
    "personajes": [
@@ -1357,7 +1604,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-10-07",
-   "crono": 42,
+   "crono": 51,
    "ambientada": "Sin fecha precisa",
    "sinopsis": "Especial en blanco y negro sobre cazadores de monstruos que compiten por una reliquia.",
    "personajes": [
@@ -1373,7 +1620,7 @@
    "fase": 4,
    "saga": "multiverso",
    "estreno": "2022-11-25",
-   "crono": 43,
+   "crono": 52,
    "ambientada": "2025",
    "sinopsis": "Mantis y Drax buscan el regalo navideño perfecto para Quill.",
    "personajes": [
@@ -1400,7 +1647,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2023-02-17",
-   "crono": 44,
+   "crono": 53,
    "ambientada": "2026",
    "sinopsis": "La familia de Scott queda atrapada en el reino cuántico ante un conquistador exiliado.",
    "personajes": [
@@ -1429,7 +1676,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2023-05-05",
-   "crono": 45,
+   "crono": 54,
    "ambientada": "2026",
    "sinopsis": "Los Guardianes descubren el origen de Rocket mientras intentan salvarlo.",
    "personajes": [
@@ -1460,7 +1707,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2023-06-21",
-   "crono": 46,
+   "crono": 55,
    "ambientada": "2026",
    "sinopsis": "Nick Fury descubre que skrulls infiltrados en el poder planean una guerra.",
    "personajes": [
@@ -1487,14 +1734,15 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2023-11-10",
-   "crono": 47,
+   "crono": 56,
    "ambientada": "2026",
    "sinopsis": "Carol, Monica y Kamala intercambian lugares cada vez que usan sus poderes.",
    "personajes": [
     "carol",
     "monica",
     "kamala",
-    "fury"
+    "fury",
+    "beast"
    ],
    "conexiones": [
     {
@@ -1519,7 +1767,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2023-10-05",
-   "crono": 48,
+   "crono": 57,
    "ambientada": "Fuera del tiempo",
    "sinopsis": "Loki intenta salvar a la AVT mientras el telar temporal se colapsa.",
    "personajes": [
@@ -1540,6 +1788,228 @@
    ]
   },
   {
+   "id": "blade",
+   "titulo": "Blade: Cazador de vampiros",
+   "original": "Blade",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Blade de New Line Cinema",
+   "integracion": "El Blade de Wesley Snipes aparece en Deadpool & Wolverine",
+   "estreno": "1998-08-21",
+   "crono": 58,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Un cazador mitad vampiro protege a la humanidad de los vampiros.",
+   "personajes": [
+    "blade"
+   ],
+   "conexiones": [
+    {
+     "id": "deadpool-wolverine",
+     "nota": "Blade reaparece en el Vacío"
+    }
+   ]
+  },
+  {
+   "id": "x-men",
+   "titulo": "X-Men",
+   "original": "X-Men",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "X-Men de 20th Century Fox",
+   "integracion": "Su equipo original regresa en Avengers: Doomsday",
+   "estreno": "2000-07-14",
+   "crono": 59,
+   "ambientada": "Un futuro cercano",
+   "sinopsis": "Los mutantes de Xavier enfrentan a la Hermandad de Magneto.",
+   "personajes": [
+    "xavier",
+    "magneto",
+    "cyclops",
+    "mystique",
+    "logan"
+   ],
+   "conexiones": [
+    {
+     "id": "doctor-strange-2",
+     "nota": "Una variante de Xavier con su imagen"
+    },
+    {
+     "id": "doomsday",
+     "nota": "Regresan Xavier, Magneto, Cíclope y Mystique"
+    }
+   ]
+  },
+  {
+   "id": "x-men-2",
+   "titulo": "X-Men 2",
+   "original": "X2",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "X-Men de 20th Century Fox",
+   "integracion": "Rondador Nocturno y el resto del equipo regresan en Avengers: Doomsday",
+   "estreno": "2003-05-02",
+   "crono": 60,
+   "ambientada": "Un futuro cercano",
+   "sinopsis": "Mutantes y Hermandad se alían contra un militar que quiere exterminarlos.",
+   "personajes": [
+    "xavier",
+    "magneto",
+    "cyclops",
+    "mystique",
+    "nightcrawler",
+    "logan"
+   ],
+   "conexiones": [
+    {
+     "id": "doomsday",
+     "nota": "Regresa Rondador Nocturno"
+    }
+   ]
+  },
+  {
+   "id": "elektra",
+   "titulo": "Elektra",
+   "original": "Elektra",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Daredevil y Elektra de 20th Century Fox",
+   "integracion": "La Elektra de Jennifer Garner aparece en Deadpool & Wolverine",
+   "estreno": "2005-01-14",
+   "crono": 61,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Una asesina resucitada protege a un padre y a su hija de La Mano.",
+   "personajes": [
+    "elektra"
+   ],
+   "conexiones": [
+    {
+     "id": "deadpool-wolverine",
+     "nota": "Elektra reaparece en el Vacío"
+    }
+   ]
+  },
+  {
+   "id": "cuatro-fantasticos-2005",
+   "titulo": "Los 4 Fantásticos",
+   "original": "Fantastic Four",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "Los 4 Fantásticos de 20th Century Fox",
+   "integracion": "La Antorcha Humana de Chris Evans aparece en Deadpool & Wolverine",
+   "estreno": "2005-07-08",
+   "crono": 62,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Cuatro astronautas ganan poderes tras una tormenta cósmica.",
+   "personajes": [
+    "johnny"
+   ],
+   "conexiones": [
+    {
+     "id": "deadpool-wolverine",
+     "nota": "Johnny Storm reaparece en el Vacío"
+    }
+   ]
+  },
+  {
+   "id": "x-men-3",
+   "titulo": "X-Men: La batalla final",
+   "original": "X-Men: The Last Stand",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "X-Men de 20th Century Fox",
+   "integracion": "Su Bestia aparece en Las Marvels y el equipo vuelve en Doomsday",
+   "estreno": "2006-05-26",
+   "crono": 63,
+   "ambientada": "Un futuro cercano",
+   "sinopsis": "Una cura para la mutación divide a los mutantes; Jean Grey regresa como Fénix.",
+   "personajes": [
+    "xavier",
+    "magneto",
+    "cyclops",
+    "mystique",
+    "beast",
+    "logan"
+   ],
+   "conexiones": [
+    {
+     "id": "the-marvels",
+     "nota": "La escena poscréditos con Bestia"
+    },
+    {
+     "id": "doomsday",
+     "nota": "Regresan Bestia y el resto del equipo"
+    }
+   ]
+  },
+  {
+   "id": "deadpool",
+   "titulo": "Deadpool",
+   "original": "Deadpool",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "X-Men de 20th Century Fox",
+   "integracion": "Su Deadpool es el que la AVT recluta en Deadpool & Wolverine",
+   "estreno": "2016-02-12",
+   "crono": 64,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Un mercenario con cáncer obtiene un poder de regeneración y busca venganza.",
+   "personajes": [
+    "deadpool"
+   ],
+   "conexiones": [
+    {
+     "id": "deadpool-wolverine",
+     "nota": "El mismo Wade Wilson llega al MCU"
+    }
+   ]
+  },
+  {
+   "id": "logan",
+   "titulo": "Logan",
+   "original": "Logan",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "X-Men de 20th Century Fox",
+   "integracion": "Su final abre Deadpool & Wolverine; X-23 regresa ahí",
+   "estreno": "2017-03-03",
+   "crono": 65,
+   "ambientada": "2029",
+   "sinopsis": "Un Logan envejecido protege a una niña mutante con sus mismos poderes.",
+   "personajes": [
+    "logan",
+    "xavier",
+    "x23"
+   ],
+   "conexiones": [
+    {
+     "id": "deadpool-wolverine",
+     "nota": "La tumba de Logan y el regreso de Laura"
+    }
+   ]
+  },
+  {
+   "id": "deadpool-2",
+   "titulo": "Deadpool 2",
+   "original": "Deadpool 2",
+   "tipo": "pelicula",
+   "opcional": true,
+   "universo": "X-Men de 20th Century Fox",
+   "integracion": "Deadpool & Wolverine continúa su historia",
+   "estreno": "2018-05-18",
+   "crono": 66,
+   "ambientada": "Su propio universo",
+   "sinopsis": "Deadpool arma la X-Force para proteger a un joven mutante de un soldado del futuro.",
+   "personajes": [
+    "deadpool"
+   ],
+   "conexiones": [
+    {
+     "id": "deadpool-wolverine",
+     "nota": "Secuela directa ya dentro del MCU"
+    }
+   ]
+  },
+  {
    "id": "deadpool-wolverine",
    "titulo": "Deadpool & Wolverine",
    "original": "Deadpool & Wolverine",
@@ -1547,12 +2017,17 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2024-07-26",
-   "crono": 49,
+   "crono": 67,
    "ambientada": "2024 y el Vacío",
    "sinopsis": "Deadpool recluta a una variante de Wolverine para salvar su universo.",
    "personajes": [
     "deadpool",
-    "logan"
+    "logan",
+    "elektra",
+    "blade",
+    "johnny",
+    "x23",
+    "gambit"
    ],
    "conexiones": [
     {
@@ -1573,7 +2048,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2023-12-22",
-   "crono": 50,
+   "crono": 68,
    "ambientada": "Multiverso",
    "sinopsis": "Nuevas realidades alternas narradas por El Vigilante.",
    "personajes": [
@@ -1599,7 +2074,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2024-12-22",
-   "crono": 51,
+   "crono": 69,
    "ambientada": "Multiverso",
    "sinopsis": "Última temporada de la antología del multiverso.",
    "personajes": [
@@ -1624,7 +2099,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2025-09-24",
-   "crono": 52,
+   "crono": 70,
    "ambientada": "Universo alterno",
    "sinopsis": "En un universo devastado por una plaga zombi, un grupo de sobrevivientes busca una salida.",
    "personajes": [
@@ -1648,7 +2123,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2025-01-29",
-   "crono": 53,
+   "crono": 71,
    "ambientada": "Universo alterno",
    "sinopsis": "Animación sobre el primer año de Peter como héroe en una realidad alterna.",
    "personajes": [
@@ -1669,7 +2144,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2024-09-18",
-   "crono": 54,
+   "crono": 72,
    "ambientada": "2026–2027",
    "sinopsis": "Agatha reúne un aquelarre para recorrer el Camino de las Brujas y recuperar sus poderes.",
    "personajes": [
@@ -1688,6 +2163,119 @@
    ]
   },
   {
+   "id": "daredevil-netflix",
+   "titulo": "Daredevil",
+   "original": "Marvel's Daredevil",
+   "tipo": "serie",
+   "opcional": true,
+   "universo": "Marvel Television en Netflix",
+   "integracion": "Matt y Fisk llegan al MCU; Renace continúa su historia",
+   "estreno": "2015-04-10",
+   "crono": 73,
+   "ambientada": "Época actual (antes de Renace)",
+   "sinopsis": "Un abogado ciego combate el crimen de noche en Hell's Kitchen. Tres temporadas.",
+   "personajes": [
+    "matt",
+    "kingpin",
+    "frank",
+    "elektra"
+   ],
+   "conexiones": [
+    {
+     "id": "spider-man-3",
+     "nota": "Matt Murdock como abogado de Peter"
+    },
+    {
+     "id": "ojo-de-halcon",
+     "nota": "Regresa Wilson Fisk"
+    },
+    {
+     "id": "daredevil-1",
+     "nota": "Renace continúa esta historia"
+    }
+   ]
+  },
+  {
+   "id": "jessica-jones",
+   "titulo": "Jessica Jones",
+   "original": "Marvel's Jessica Jones",
+   "tipo": "serie",
+   "opcional": true,
+   "universo": "Marvel Television en Netflix",
+   "integracion": "Jessica Jones regresa en Daredevil: Renace",
+   "estreno": "2015-11-20",
+   "crono": 74,
+   "ambientada": "Época actual (antes de Renace)",
+   "sinopsis": "Una detective privada con superfuerza enfrenta a quien la controló. Tres temporadas.",
+   "personajes": [
+    "jessica"
+   ],
+   "conexiones": [
+    {
+     "id": "daredevil-2",
+     "nota": "Jessica vuelve a cruzarse con Matt"
+    }
+   ]
+  },
+  {
+   "id": "defenders",
+   "titulo": "The Defenders",
+   "original": "Marvel's The Defenders",
+   "tipo": "serie",
+   "opcional": true,
+   "universo": "Marvel Television en Netflix",
+   "integracion": "Reúne a Matt y Jessica antes de su paso al MCU",
+   "estreno": "2017-08-18",
+   "crono": 75,
+   "ambientada": "Época actual (antes de Renace)",
+   "sinopsis": "Daredevil, Jessica Jones, Luke Cage e Iron Fist se unen contra La Mano.",
+   "personajes": [
+    "matt",
+    "jessica",
+    "elektra"
+   ],
+   "conexiones": [
+    {
+     "id": "daredevil-1",
+     "nota": "El pasado de Matt"
+    },
+    {
+     "id": "daredevil-2",
+     "nota": "Matt y Jessica"
+    }
+   ]
+  },
+  {
+   "id": "punisher-netflix",
+   "titulo": "The Punisher",
+   "original": "Marvel's The Punisher",
+   "tipo": "serie",
+   "opcional": true,
+   "universo": "Marvel Television en Netflix",
+   "integracion": "Frank Castle regresa en Renace y en el MCU",
+   "estreno": "2017-11-17",
+   "crono": 76,
+   "ambientada": "Época actual (antes de Renace)",
+   "sinopsis": "Frank Castle descubre una conspiración detrás de la muerte de su familia. Dos temporadas.",
+   "personajes": [
+    "frank"
+   ],
+   "conexiones": [
+    {
+     "id": "daredevil-1",
+     "nota": "Regresa Frank Castle"
+    },
+    {
+     "id": "punisher-especial",
+     "nota": "Su propio especial"
+    },
+    {
+     "id": "spider-man-4",
+     "nota": "Frank en Nueva York"
+    }
+   ]
+  },
+  {
    "id": "daredevil-1",
    "titulo": "Daredevil: Renace (temporada 1)",
    "original": "Daredevil: Born Again (Season 1)",
@@ -1695,7 +2283,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2025-03-04",
-   "crono": 55,
+   "crono": 77,
    "ambientada": "2026–2027",
    "sinopsis": "Matt Murdock y Wilson Fisk chocan de nuevo cuando Fisk llega a la alcaldía.",
    "personajes": [
@@ -1726,7 +2314,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2025-02-14",
-   "crono": 56,
+   "crono": 78,
    "ambientada": "2027",
    "sinopsis": "Sam Wilson, ya como Capitán América, enfrenta una conspiración en torno al presidente Ross.",
    "personajes": [
@@ -1760,7 +2348,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2025-05-02",
-   "crono": 57,
+   "crono": 79,
    "ambientada": "2027",
    "sinopsis": "Un grupo de antihéroes desechables se ve obligado a trabajar en equipo.",
    "personajes": [
@@ -1795,7 +2383,7 @@
    "fase": 5,
    "saga": "multiverso",
    "estreno": "2025-06-24",
-   "crono": 58,
+   "crono": 80,
    "ambientada": "2027",
    "sinopsis": "Riri Williams regresa a Chicago y mezcla tecnología con magia para construir su armadura.",
    "personajes": [
@@ -1816,7 +2404,7 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2026-01-27",
-   "crono": 59,
+   "crono": 81,
    "ambientada": "Época actual",
    "sinopsis": "Un actor con poderes intenta conseguir el papel de un superhéroe en Hollywood.",
    "personajes": [
@@ -1838,13 +2426,14 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2026-03-24",
-   "crono": 60,
+   "crono": 82,
    "ambientada": "Época actual",
    "sinopsis": "Segunda temporada del enfrentamiento entre Matt Murdock y el alcalde Fisk.",
    "personajes": [
     "matt",
     "kingpin",
-    "frank"
+    "frank",
+    "jessica"
    ],
    "conexiones": [
     {
@@ -1865,7 +2454,7 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2026-05-12",
-   "crono": 61,
+   "crono": 83,
    "ambientada": "Época actual",
    "sinopsis": "Especial centrado en Frank Castle.",
    "personajes": [
@@ -1890,7 +2479,7 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2026-07-31",
-   "crono": 62,
+   "crono": 84,
    "ambientada": "Época actual",
    "sinopsis": "Peter empieza de cero en un mundo que ya no recuerda quién es.",
    "personajes": [
@@ -1913,7 +2502,7 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2026-10-13",
-   "crono": 63,
+   "crono": 85,
    "ambientada": "Época actual",
    "sinopsis": "Visión busca recuperar su identidad.",
    "personajes": [
@@ -1939,7 +2528,7 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2025-07-25",
-   "crono": 64,
+   "crono": 86,
    "ambientada": "Otra Tierra, estética de los sesenta",
    "sinopsis": "La primera familia de Marvel defiende su mundo retrofuturista de Galactus.",
    "personajes": [
@@ -1960,7 +2549,7 @@
    "fase": 6,
    "saga": "multiverso",
    "estreno": "2026-12-18",
-   "crono": 65,
+   "crono": 87,
    "ambientada": "Época actual",
    "sinopsis": "Los héroes de varios universos se enfrentan a Doctor Doom.",
    "personajes": [
@@ -1972,7 +2561,14 @@
     "bucky",
     "loki",
     "shang-chi",
-    "xmen"
+    "xmen",
+    "xavier",
+    "magneto",
+    "cyclops",
+    "mystique",
+    "nightcrawler",
+    "beast",
+    "gambit"
    ],
    "conexiones": [
     {
