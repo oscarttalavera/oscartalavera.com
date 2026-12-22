@@ -1,74 +1,100 @@
 ---
 layout: custom
 title: Mapa de peleadores UFC
-description: Mapa del mundo interactivo con cada peleador del roster actual de UFC en su ciudad de origen. Filtra por división y país, o busca por nombre.
+description: Globo interactivo con cada peleador del roster actual de UFC en su ciudad de origen. Gíralo, filtra por división y país, o busca por nombre.
 permalink: /laboratorio/mapa-ufc/
 ---
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
-
-<!-- Hero -->
-<section class="pt-36 md:pt-40 pb-10 md:pb-12 px-6 lg:px-24" id="ufc-hero">
-  <a href="/laboratorio" class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-zinc-500 hover:text-white transition-colors mb-10">
-    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span> Laboratorio
+<section class="pt-32 md:pt-40 pb-20 md:pb-28 px-6 lg:px-24" id="ufc-mapa" data-datos="/assets/data/ufc-peleadores.json?v={{ site.time | date: '%s' }}">
+  <a href="/laboratorio" class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-500 hover:text-white transition-colors mb-10 md:mb-6">
+    <span class="material-symbols-outlined text-base" aria-hidden="true">west</span> Laboratorio
   </a>
-  <div class="flex flex-col md:flex-row justify-between md:items-end gap-6">
-    <div>
+
+  <div class="ufc-layout">
+    <!-- Globo -->
+    <div class="ufc-area-globo">
+      <div class="ufc-globo" id="ufc-globo">
+        <canvas id="ufc-canvas" tabindex="0" role="img" aria-label="Globo terráqueo con la ciudad de origen de cada peleador. Arrastra para girarlo, pellizca o usa la rueda para acercar; las flechas del teclado también lo giran."></canvas>
+        <div class="ufc-tip" id="ufc-tip" hidden></div>
+        <div class="ufc-zoom" role="group" aria-label="Acercamiento">
+          <button type="button" id="ufc-zoom-mas" aria-label="Acercar">+</button>
+          <button type="button" id="ufc-zoom-menos" aria-label="Alejar">−</button>
+        </div>
+        <p class="ufc-estado" id="ufc-estado">Cargando el globo…</p>
+      </div>
+
+      <div class="ufc-regiones" role="group" aria-label="Girar el globo hacia una región">
+        <button type="button" class="ufc-flecha" id="ufc-reg-ant" aria-label="Región anterior"><span class="material-symbols-outlined" aria-hidden="true">west</span></button>
+        <div class="ufc-pildoras" id="ufc-pildoras"></div>
+        <button type="button" class="ufc-flecha" id="ufc-reg-sig" aria-label="Región siguiente"><span class="material-symbols-outlined" aria-hidden="true">east</span></button>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div class="ufc-area-intro">
       <span class="text-[10px] uppercase tracking-[0.5em] text-white/40 block mb-4 italic">Laboratorio · Mapa</span>
-      <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter">Mapa UFC</h1>
+      <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-6">Mapa<br>UFC</h1>
+      <p class="text-zinc-400 font-light leading-relaxed max-w-md mb-8">
+        Cada peleador del roster actual de UFC, en la ciudad de donde viene. Gira el globo, toca un punto para ver quién salió de ahí o busca a alguien por nombre.
+      </p>
+      <button type="button" class="ufc-btn-blanco" id="ufc-azar">
+        Peleador al azar <span class="material-symbols-outlined text-base" aria-hidden="true">east</span>
+      </button>
     </div>
-    <p class="text-zinc-500 text-sm max-w-xs uppercase tracking-widest leading-loose">
-      Cada peleador del roster actual de UFC, en la ciudad de donde viene.
-    </p>
-  </div>
-</section>
 
-<section class="px-6 lg:px-24 pb-20 md:pb-32" id="ufc-mapa">
-  <!-- Cifras -->
-  <dl class="grid grid-cols-3 border border-white/10 mb-0" id="ufc-stats">
-    <div class="p-5 md:p-6 border-r border-white/10">
-      <dt class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Peleadores</dt>
-      <dd class="text-2xl md:text-4xl font-black tabular-nums" data-stat="peleadores">—</dd>
+    <!-- Cifras, búsqueda y filtros -->
+    <div class="ufc-area-controles">
+      <dl class="grid grid-cols-3 border border-white/10 border-b-0" id="ufc-stats" aria-live="polite">
+        <div class="p-4 md:p-5 border-r border-white/10">
+          <dt class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Peleadores</dt>
+          <dd class="text-2xl md:text-3xl font-black tabular-nums" data-stat="peleadores">—</dd>
+        </div>
+        <div class="p-4 md:p-5 border-r border-white/10">
+          <dt class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Ciudades</dt>
+          <dd class="text-2xl md:text-3xl font-black tabular-nums" data-stat="ciudades">—</dd>
+        </div>
+        <div class="p-4 md:p-5">
+          <dt class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Países</dt>
+          <dd class="text-2xl md:text-3xl font-black tabular-nums" data-stat="paises">—</dd>
+        </div>
+      </dl>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10 relative z-20" role="search">
+        <div class="relative bg-black sm:col-span-2">
+          <label for="ufc-buscar" class="sr-only">Buscar peleador por nombre</label>
+          <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500 text-xl pointer-events-none" aria-hidden="true">search</span>
+          <input id="ufc-buscar" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por nombre o apodo" class="ufc-input ufc-input--icono" role="combobox" aria-autocomplete="list" aria-controls="ufc-resultados" aria-expanded="false">
+          <ul id="ufc-resultados" class="ufc-resultados" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
+        </div>
+        <div class="bg-black">
+          <label for="ufc-division" class="sr-only">Filtrar por división</label>
+          <select id="ufc-division" class="ufc-input ufc-select"><option value="">División: todas</option></select>
+        </div>
+        <div class="bg-black">
+          <label for="ufc-pais" class="sr-only">Filtrar por país</label>
+          <select id="ufc-pais" class="ufc-input ufc-select"><option value="">País: todos</option></select>
+        </div>
+        <button type="button" id="ufc-limpiar" class="ufc-limpiar bg-black sm:col-span-2" disabled>Limpiar filtros</button>
+      </div>
+      <p class="ufc-vacio" id="ufc-vacio" hidden>Ningún peleador coincide con los filtros</p>
     </div>
-    <div class="p-5 md:p-6 border-r border-white/10">
-      <dt class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Ciudades</dt>
-      <dd class="text-2xl md:text-4xl font-black tabular-nums" data-stat="ciudades">—</dd>
-    </div>
-    <div class="p-5 md:p-6">
-      <dt class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Países</dt>
-      <dd class="text-2xl md:text-4xl font-black tabular-nums" data-stat="paises">—</dd>
-    </div>
-  </dl>
 
-  <!-- Controles -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto] relative z-[1100] gap-px bg-white/10 border border-white/10 border-t-0" role="search">
-    <div class="relative bg-black sm:col-span-2 lg:col-span-1">
-      <label for="ufc-buscar" class="sr-only">Buscar peleador por nombre</label>
-      <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500 text-xl pointer-events-none" aria-hidden="true">search</span>
-      <input id="ufc-buscar" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por nombre o apodo" class="ufc-input pl-14" aria-controls="ufc-resultados" aria-expanded="false">
-      <ul id="ufc-resultados" class="ufc-resultados hidden" role="listbox" aria-label="Resultados de búsqueda"></ul>
+    <!-- Ficha de la ciudad elegida -->
+    <div class="ufc-area-ficha">
+      <div class="ufc-ficha" id="ufc-ficha" hidden aria-live="polite">
+        <div class="ufc-ficha-head">
+          <div>
+            <h2 id="ufc-ficha-ciudad"></h2>
+            <p id="ufc-ficha-meta"></p>
+          </div>
+          <button type="button" id="ufc-ficha-cerrar" aria-label="Cerrar ficha"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </div>
+        <ul class="ufc-ficha-lista" id="ufc-ficha-lista"></ul>
+      </div>
     </div>
-    <div class="bg-black">
-      <label for="ufc-division" class="sr-only">Filtrar por división</label>
-      <select id="ufc-division" class="ufc-input ufc-select"><option value="">División: todas</option></select>
-    </div>
-    <div class="bg-black">
-      <label for="ufc-pais" class="sr-only">Filtrar por país</label>
-      <select id="ufc-pais" class="ufc-input ufc-select"><option value="">País: todos</option></select>
-    </div>
-    <button type="button" id="ufc-limpiar" class="ufc-limpiar bg-black sm:col-span-2 lg:col-span-1" disabled>Limpiar</button>
-  </div>
-
-  <!-- Mapa -->
-  <div class="relative border border-white/10 border-t-0">
-    <div id="ufc-map" class="w-full h-[70vh] min-h-[420px] max-h-[820px] bg-zinc-950" aria-label="Mapa del mundo con la ciudad de origen de cada peleador"></div>
-    <p id="ufc-vacio" class="hidden absolute inset-x-0 top-6 mx-auto w-max max-w-[90%] z-[500] bg-black border border-white/20 px-5 py-3 text-[10px] uppercase tracking-widest text-zinc-300">Ningún peleador coincide con los filtros</p>
-    <p id="ufc-error" class="hidden absolute inset-0 z-[500] flex items-center justify-center text-zinc-500 uppercase tracking-widest text-sm">No se pudieron cargar los datos</p>
   </div>
 
   <!-- Fuente -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 text-xs text-zinc-500 leading-relaxed" id="ufc-fuente">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20 pt-10 border-t border-white/10 text-xs text-zinc-500 leading-relaxed" id="ufc-fuente">
     <div>
       <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-white mb-4">Fuente y corte</h2>
       <p>
@@ -76,337 +102,175 @@ permalink: /laboratorio/mapa-ufc/
         (<span data-meta="revision">—</span>), que incluye a quienes pelearon en la empresa en los últimos dos años.
         Ciudad natal según el perfil de cada peleador en <a class="underline underline-offset-4 hover:text-white" href="https://www.ufc.com/athletes" target="_blank" rel="noopener noreferrer">UFC.com</a>;
         cuando no aparece, la de su artículo de Wikipedia. Coordenadas con <a class="underline underline-offset-4 hover:text-white" href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Nominatim</a> (OpenStreetMap).
+        Continentes de <a class="underline underline-offset-4 hover:text-white" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>.
       </p>
       <p class="mt-4">Fecha de corte: <span class="text-white" data-meta="corte">—</span>. Los récords son profesionales de MMA (victorias-derrotas-empates).</p>
     </div>
     <div>
       <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-white mb-4">Cómo leerlo</h2>
       <p>
-        Cada punto es una ciudad y el número dice cuántos peleadores vienen de ahí; al alejar, las ciudades cercanas se juntan.
-        El país es el de la ciudad natal, que no siempre coincide con la bandera con la que pelea.
-        Cuando el perfil solo da una región o un país, el punto cae en su centro.
+        Cada punto es una ciudad: entre más grande, más peleadores vienen de ahí. El país es el de la ciudad natal, que no siempre coincide con la bandera con la que pelea.
+        Cuando el perfil solo da una región o un país, el punto cae en su centro y la ficha lo indica.
       </p>
     </div>
   </div>
 </section>
 
 <style>
-.ufc-input {
-  width: 100%;
-  height: 3.5rem;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+:root { --ufc-oro: #d9a441; }
+
+/* Composición: globo a la izquierda, texto y controles a la derecha; apilado en móvil */
+.ufc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro" "globo" "ficha" "controles";
+  gap: 2.5rem;
 }
-.ufc-input.pl-14 { padding-left: 3.5rem; }
+.ufc-area-globo { grid-area: globo; }
+.ufc-area-intro { grid-area: intro; }
+.ufc-area-ficha { grid-area: ficha; }
+.ufc-area-controles { grid-area: controles; }
+.ufc-area-ficha:has(.ufc-ficha[hidden]) { display: none; }
+@media (min-width: 1024px) {
+  .ufc-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "globo intro" "globo controles" "globo ficha";
+    column-gap: 4rem;
+    row-gap: 2rem;
+    align-items: start;
+  }
+  .ufc-area-globo { position: sticky; top: 6rem; }
+  .ufc-area-intro { padding-top: 3rem; }
+}
+
+/* Globo */
+.ufc-globo { position: relative; width: 100%; max-width: 680px; margin: 0 auto; aspect-ratio: 1 / 1; }
+@media (min-width: 1024px) { .ufc-globo { max-width: min(680px, calc(100vh - 12rem)); } }
+#ufc-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+#ufc-canvas.is-arrastrando { cursor: grabbing; }
+#ufc-canvas.is-sobre-punto { cursor: pointer; }
+#ufc-canvas:focus-visible { outline: 1px dashed rgba(217,164,65,0.6); outline-offset: -1px; }
+.ufc-estado {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #71717a; pointer-events: none;
+}
+.ufc-estado[hidden] { display: none; }
+.ufc-tip {
+  position: absolute; z-index: 5; pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+  background: #000; border: 1px solid rgba(217,164,65,0.5);
+  padding: 0.45rem 0.7rem; white-space: nowrap;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fff;
+}
+.ufc-tip[hidden] { display: none; }
+.ufc-tip span { color: var(--ufc-oro); margin-left: 0.4rem; }
+.ufc-zoom { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,0.15); }
+.ufc-zoom button { width: 2.25rem; height: 2.25rem; background: #000; color: #a1a1aa; font-size: 1.1rem; line-height: 1; transition: background .2s, color .2s; }
+.ufc-zoom button + button { border-top: 1px solid rgba(255,255,255,0.15); }
+.ufc-zoom button:hover { background: #fff; color: #000; }
+
+/* Regiones */
+.ufc-regiones { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+.ufc-pildoras {
+  display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 2px; max-width: 100%;
+}
+.ufc-pildoras::-webkit-scrollbar { display: none; }
+.ufc-pildora {
+  flex: 0 0 auto; scroll-snap-align: center;
+  padding: 0.7rem 1.15rem; border-radius: 9999px;
+  background: #0c0c0d; border: 1px solid rgba(255,255,255,0.14);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #d4d4d8;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.ufc-pildora:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+.ufc-pildora[aria-pressed="true"] { background: var(--ufc-oro); border-color: var(--ufc-oro); color: #000; }
+.ufc-flecha {
+  flex: 0 0 auto; width: 2.25rem; height: 2.25rem; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.15); color: #a1a1aa; transition: background .2s, color .2s;
+}
+.ufc-flecha:hover { background: #fff; color: #000; }
+.ufc-flecha .material-symbols-outlined { font-size: 1.1rem; }
+
+/* Botón blanco */
+.ufc-btn-blanco {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: #fff; color: #000; padding: 0.95rem 1.5rem;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+.ufc-btn-blanco:hover { background: var(--ufc-oro); }
+
+/* Ficha */
+.ufc-ficha { border: 1px solid rgba(217,164,65,0.45); background: #000; }
+.ufc-ficha[hidden] { display: none; }
+.ufc-ficha-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.ufc-ficha-head h2 { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.15; }
+.ufc-ficha-head p { margin-top: 0.35rem; font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: #71717a; }
+.ufc-ficha-head p b { color: var(--ufc-oro); font-weight: 700; }
+.ufc-ficha-head button { color: #71717a; transition: color .2s; }
+.ufc-ficha-head button:hover { color: #fff; }
+.ufc-ficha-lista { max-height: 22rem; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
+.ufc-ficha-lista li { padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ufc-ficha-lista li:last-child { border-bottom: 0; }
+.ufc-ficha-lista li.is-destacado { background: rgba(217,164,65,0.12); box-shadow: inset 2px 0 0 var(--ufc-oro); }
+.ufc-ficha-lista .p-nombre { font-size: 14px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 0.35rem; }
+.ufc-ficha-lista a.p-nombre:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ufc-ficha-lista a.p-nombre .material-symbols-outlined { font-size: 14px; color: #52525b; }
+.ufc-ficha-lista .p-apodo { font-size: 12px; font-style: italic; color: #a1a1aa; display: block; margin-top: 2px; }
+.ufc-ficha-lista .p-meta { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a; }
+.ufc-ficha-lista .p-record { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+
+/* Controles */
+.ufc-input {
+  width: 100%; height: 3.25rem; background: transparent; border: 0; border-radius: 0; color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  padding-left: 1.25rem; padding-right: 1.25rem;
+}
+.ufc-input--icono { padding-left: 3.5rem; }
 .ufc-input::placeholder { color: #71717a; }
-.ufc-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; height: 12px; width: 12px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' stroke='%23a1a1aa' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center; }
 .ufc-input:focus { outline: none; box-shadow: none; background: rgba(255,255,255,0.04); }
 .ufc-input:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.ufc-input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; height: 12px; width: 12px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' stroke='%23a1a1aa' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center;
+}
 .ufc-select {
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
+  appearance: none; -webkit-appearance: none; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a1a1aa' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1.25rem center;
-  background-size: 10px 6px;
-  padding-right: 2.75rem;
+  background-repeat: no-repeat; background-position: right 1.25rem center; background-size: 10px 6px; padding-right: 2.75rem;
 }
 .ufc-select option { background: #000; color: #fff; text-transform: none; letter-spacing: normal; }
 .ufc-limpiar {
-  height: 3.5rem;
-  padding: 0 1.5rem;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #a1a1aa;
-  transition: background 0.2s ease, color 0.2s ease;
+  height: 3rem; padding: 0 1.5rem; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #a1a1aa; transition: background .2s, color .2s;
 }
 .ufc-limpiar:not(:disabled):hover { background: #fff; color: #000; }
 .ufc-limpiar:disabled { color: #3f3f46; cursor: default; }
+.ufc-vacio { margin-top: 1rem; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ufc-oro); }
+.ufc-vacio[hidden] { display: none; }
 
 .ufc-resultados {
-  position: absolute;
-  left: -1px; right: -1px; top: 100%;
-  z-index: 1000;
-  max-height: 22rem;
-  overflow-y: auto;
-  background: #000;
-  border: 1px solid rgba(255,255,255,0.2);
-  list-style: none;
-  margin: 0; padding: 0;
+  position: absolute; left: -1px; right: -1px; top: 100%; z-index: 30;
+  max-height: 20rem; overflow-y: auto; background: #000; border: 1px solid rgba(255,255,255,0.2);
+  list-style: none; margin: 0; padding: 0;
 }
+.ufc-resultados[hidden] { display: none; }
 .ufc-resultados li button {
-  display: flex; width: 100%; justify-content: space-between; gap: 1rem;
-  padding: 0.85rem 1.25rem;
-  text-align: left;
+  display: flex; width: 100%; justify-content: space-between; gap: 1rem; padding: 0.8rem 1.25rem; text-align: left;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .ufc-resultados li button:hover, .ufc-resultados li button[aria-selected="true"] { background: #fff; color: #000; }
-.ufc-resultados .r-nombre { font-size: 13px; font-weight: 700; }
-.ufc-resultados .r-nombre { flex: 0 0 auto; max-width: 55%; }
+.ufc-resultados .r-nombre { font-size: 13px; font-weight: 700; flex: 0 0 auto; max-width: 55%; }
 .ufc-resultados .r-meta { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.55; text-align: right; align-self: center; line-height: 1.5; }
-.ufc-resultados .r-vacio { padding: 0.85rem 1.25rem; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #71717a; }
+.ufc-resultados .r-vacio { padding: 0.8rem 1.25rem; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #71717a; }
 
-/* Leaflet en clave del sitio ------------------------------------------------ */
-#ufc-map { font-family: Inter, sans-serif; }
-#ufc-map.leaflet-container { background: #09090b; }
-#ufc-map .leaflet-control-zoom { border: 1px solid rgba(255,255,255,0.2); border-radius: 0; box-shadow: none; }
-#ufc-map .leaflet-control-zoom a { background: #000; color: #fff; border-radius: 0 !important; border-bottom-color: rgba(255,255,255,0.2); }
-#ufc-map .leaflet-control-zoom a:hover { background: #fff; color: #000; }
-#ufc-map .leaflet-control-attribution { background: rgba(0,0,0,0.7); color: #71717a; font-size: 9px; }
-#ufc-map .leaflet-control-attribution a { color: #a1a1aa; }
-
-.ufc-pin, .ufc-cluster {
-  display: flex; align-items: center; justify-content: center;
-  background: #000; color: #fff;
-  border: 1px solid #fff;
-  font-family: Inter, sans-serif; font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
+@media (prefers-reduced-motion: reduce) {
+  .ufc-pildora, .ufc-btn-blanco { transition: none; }
 }
-.ufc-pin { font-size: 10px; }
-.ufc-pin--1 { background: #fff; }
-.ufc-cluster { background: #fff; color: #000; font-size: 11px; box-shadow: 0 0 0 4px rgba(255,255,255,0.18); }
-.ufc-pin:hover, .ufc-pin.is-activo { background: #fff; color: #000; }
-
-#ufc-map .leaflet-popup-content-wrapper { background: #000; color: #f4f4f5; border: 1px solid rgba(255,255,255,0.25); border-radius: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-#ufc-map .leaflet-popup-tip { background: #000; border: 1px solid rgba(255,255,255,0.25); box-shadow: none; }
-#ufc-map .leaflet-popup-content { margin: 0; width: 280px !important; max-width: calc(100vw - 4rem); }
-#ufc-map .leaflet-container a.leaflet-popup-close-button, #ufc-map a.leaflet-popup-close-button { color: #71717a; top: 6px; right: 6px; }
-#ufc-map a.leaflet-popup-close-button:hover { color: #fff; }
-.ufc-pop-head { padding: 1rem 1.25rem 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.ufc-pop-head h3 { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 1.5rem 0.25rem 0; }
-.ufc-pop-head p { font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: #71717a; margin: 0; }
-.ufc-pop-list { max-height: 260px; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
-.ufc-pop-list li { padding: 0.8rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.ufc-pop-list li:last-child { border-bottom: 0; }
-.ufc-pop-list li.is-destacado { background: rgba(255,255,255,0.1); }
-.ufc-pop-list .p-nombre { font-size: 13px; font-weight: 700; color: #fff; display: block; }
-.ufc-pop-list .p-apodo { font-size: 11px; font-style: italic; color: #a1a1aa; display: block; margin-top: 2px; }
-.ufc-pop-list .p-meta { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a; }
-.ufc-pop-list .p-record { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
-.ufc-pop-list a { color: inherit; }
-.ufc-pop-list a:hover .p-nombre { text-decoration: underline; text-underline-offset: 4px; }
 </style>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-<script>
-(function () {
-  var DATA_URL = '/assets/data/ufc-peleadores.json?v={{ site.time | date: "%s" }}';
-  var ORDEN_DIV = ['Peso completo', 'Peso semicompleto', 'Peso medio', 'Peso welter', 'Peso ligero', 'Peso pluma', 'Peso gallo', 'Peso mosca', 'Peso gallo femenil', 'Peso mosca femenil', 'Peso paja femenil'];
-
-  var $ = function (id) { return document.getElementById(id); };
-  var inBuscar = $('ufc-buscar'), selDiv = $('ufc-division'), selPais = $('ufc-pais');
-  var btnLimpiar = $('ufc-limpiar'), lista = $('ufc-resultados');
-
-  var Z0 = window.innerWidth < 640 ? 1 : 2;
-  var map = L.map('ufc-map', { center: [25, 10], zoom: Z0, minZoom: 1, maxZoom: 12, worldCopyJump: true, zoomControl: true });
-  /* Teselas oscuras de Esri: no piden API key */
-  var ESRI = 'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-  L.tileLayer(ESRI + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 16,
-    attribution: 'Teselas &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
-  L.tileLayer(ESRI + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, opacity: 0.7 }).addTo(map);
-
-  var cluster = L.markerClusterGroup({
-    showCoverageOnHover: false,
-    maxClusterRadius: 50,
-    spiderfyOnMaxZoom: true,
-    iconCreateFunction: function (c) {
-      var n = c.getAllChildMarkers().reduce(function (s, m) { return s + m.options.visibles; }, 0);
-      var size = n < 10 ? 30 : n < 50 ? 36 : n < 150 ? 42 : 48;
-      return L.divIcon({ html: '<div class="ufc-cluster" style="width:' + size + 'px;height:' + size + 'px">' + n + '</div>', className: '', iconSize: [size, size] });
-    }
-  });
-  map.addLayer(cluster);
-
-  var peleadores = [], ciudades = [], porCiudad = {};
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-  function fmt(n) { return n.toLocaleString('es-MX'); }
-
-  function pinIcon(n) {
-    var size = n === 1 ? 12 : n < 5 ? 22 : n < 15 ? 28 : 34;
-    return L.divIcon({
-      html: '<div class="ufc-pin' + (n === 1 ? ' ufc-pin--1' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' + (n > 1 ? n : '') + '</div>',
-      className: '', iconSize: [size, size]
-    });
-  }
-
-  function popupHTML(c, lista, destacado) {
-    var items = lista.map(function (p) {
-      return '<li' + (p === destacado ? ' class="is-destacado"' : '') + '>' +
-        (p.ufc ? '<a href="' + esc(p.ufc) + '" target="_blank" rel="noopener noreferrer">' : '') +
-        '<span class="p-nombre">' + esc(p.nombre) + '</span>' +
-        (p.apodo ? '<span class="p-apodo">“' + esc(p.apodo) + '”</span>' : '') +
-        (p.ufc ? '</a>' : '') +
-        '<span class="p-meta"><span>' + esc(p.division) + '</span><span class="p-record">' + esc(p.record) + '</span></span>' +
-        '</li>';
-    }).join('');
-    var aprox = c.precision === 'pais' ? ' · Solo país' : c.precision === 'region' ? ' · Región' : '';
-    return '<div class="ufc-pop-head"><h3>' + esc(c.ciudad) + '</h3><p>' + esc(c.precision === 'pais' ? 'Ubicación aproximada' : c.pais) + aprox + ' · ' + lista.length +
-      (lista.length === 1 ? ' peleador' : ' peleadores') + '</p></div><ul class="ufc-pop-list">' + items + '</ul>';
-  }
-
-  function filtros() {
-    return { div: selDiv.value, pais: selPais.value, q: norm(inBuscar.value.trim()) };
-  }
-  function pasa(p, f, conBusqueda) {
-    if (f.div && p.division !== f.div) return false;
-    if (f.pais && p.pais !== f.pais) return false;
-    if (conBusqueda && f.q && p._busca.indexOf(f.q) === -1) return false;
-    return true;
-  }
-
-  function render(ajustar) {
-    var f = filtros();
-    var visiblesTotal = 0, paises = {}, nCiudades = 0, marcadores = [];
-    ciudades.forEach(function (c) {
-      var lista = c.peleadores.filter(function (p) { return pasa(p, f, true); });
-      c.visibles = lista;
-      if (!lista.length) return;
-      nCiudades++; visiblesTotal += lista.length; paises[c.pais] = 1;
-      if (!c.marker) {
-        c.marker = L.marker([c.lat, c.lng], { keyboard: true, title: c.ciudad });
-        c.marker.bindPopup('', { maxWidth: 300, autoPanPadding: [20, 80] });
-        c.marker.on('popupopen', function () { c.marker.setPopupContent(popupHTML(c, c.visibles, c._destacado)); c._destacado = null; });
-      }
-      c.marker.options.visibles = lista.length;
-      c.marker.options.title = c.ciudad + ' — ' + lista.length;
-      c.marker.setIcon(pinIcon(lista.length));
-      marcadores.push(c.marker);
-    });
-    cluster.clearLayers();
-    cluster.addLayers(marcadores);
-
-    document.querySelector('[data-stat="peleadores"]').textContent = fmt(visiblesTotal);
-    document.querySelector('[data-stat="ciudades"]').textContent = fmt(nCiudades);
-    document.querySelector('[data-stat="paises"]').textContent = fmt(Object.keys(paises).length);
-    $('ufc-vacio').classList.toggle('hidden', visiblesTotal > 0);
-    btnLimpiar.disabled = !(f.div || f.pais || f.q);
-
-    if (ajustar && marcadores.length) {
-      var b = L.latLngBounds(marcadores.map(function (m) { return m.getLatLng(); }));
-      map.flyToBounds(b, { padding: [40, 40], maxZoom: 6, duration: 0.6 });
-    }
-  }
-
-  /* Búsqueda ---------------------------------------------------------------- */
-  var activo = -1, resultados = [];
-  function cerrarLista() { lista.classList.add('hidden'); inBuscar.setAttribute('aria-expanded', 'false'); activo = -1; }
-  function pintarLista() {
-    var f = filtros();
-    if (!f.q) { cerrarLista(); return; }
-    resultados = peleadores.filter(function (p) { return pasa(p, f, true); })
-      .sort(function (a, b) { return (a._nom.indexOf(f.q) === 0 ? 0 : 1) - (b._nom.indexOf(f.q) === 0 ? 0 : 1) || a.nombre.localeCompare(b.nombre, 'es'); })
-      .slice(0, 12);
-    lista.innerHTML = resultados.length ? resultados.map(function (p, i) {
-      return '<li><button type="button" role="option" data-i="' + i + '" aria-selected="false"><span class="r-nombre">' + esc(p.nombre) +
-        '</span><span class="r-meta">' + esc(p.ciudad) + ' · ' + esc(p.division.replace('Peso ', '')) + '</span></button></li>';
-    }).join('') : '<li class="r-vacio">Sin resultados</li>';
-    lista.classList.remove('hidden');
-    inBuscar.setAttribute('aria-expanded', 'true');
-    activo = -1;
-  }
-  function marcar(i) {
-    var bs = lista.querySelectorAll('button');
-    bs.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
-    if (bs[i]) bs[i].scrollIntoView({ block: 'nearest' });
-    activo = i;
-  }
-  function irA(p) {
-    cerrarLista();
-    var c = porCiudad[p._ciudad];
-    if (!c || !c.marker) return;
-    c._destacado = p;
-    var caja = $('ufc-map').getBoundingClientRect();
-    if (caja.top < 0 || caja.bottom > window.innerHeight) $('ufc-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    cluster.zoomToShowLayer(c.marker, function () {
-      map.setView(c.marker.getLatLng(), Math.max(map.getZoom(), 5));
-      c.marker.openPopup();
-    });
-  }
-
-  var t;
-  inBuscar.addEventListener('input', function () {
-    clearTimeout(t);
-    t = setTimeout(function () { render(false); pintarLista(); }, 120);
-  });
-  inBuscar.addEventListener('focus', function () { if (inBuscar.value.trim()) pintarLista(); });
-  inBuscar.addEventListener('keydown', function (e) {
-    var n = resultados.length;
-    if (lista.classList.contains('hidden') || !n) { if (e.key === 'Escape') { inBuscar.value = ''; render(false); } return; }
-    if (e.key === 'ArrowDown') { e.preventDefault(); marcar((activo + 1) % n); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); marcar((activo - 1 + n) % n); }
-    else if (e.key === 'Enter') { e.preventDefault(); irA(resultados[activo < 0 ? 0 : activo]); }
-    else if (e.key === 'Escape') { cerrarLista(); }
-  });
-  lista.addEventListener('mousedown', function (e) { e.preventDefault(); });
-  lista.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-i]');
-    if (b) irA(resultados[+b.dataset.i]);
-  });
-  document.addEventListener('click', function (e) { if (!e.target.closest('#ufc-resultados') && e.target !== inBuscar) cerrarLista(); });
-
-  selDiv.addEventListener('change', function () { map.closePopup(); render(true); });
-  selPais.addEventListener('change', function () { map.closePopup(); render(true); });
-  btnLimpiar.addEventListener('click', function () {
-    inBuscar.value = ''; selDiv.value = ''; selPais.value = '';
-    cerrarLista(); map.closePopup(); render(false);
-    map.flyTo([25, 10], Z0, { duration: 0.6 });
-  });
-
-  /* Datos ------------------------------------------------------------------- */
-  fetch(DATA_URL).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (data) {
-    peleadores = data.peleadores;
-    var meta = data.meta || {};
-    document.querySelector('[data-meta="corte"]').textContent = meta.corte_texto || meta.corte || '—';
-    document.querySelector('[data-meta="revision"]').textContent = meta.revision_texto || '—';
-
-    var cuentaDiv = {}, cuentaPais = {};
-    peleadores.forEach(function (p) {
-      var k = p.lat.toFixed(4) + ',' + p.lng.toFixed(4);
-      p._ciudad = k;
-      p._nom = norm(p.nombre);
-      p._busca = norm(p.nombre + ' ' + (p.apodo || ''));
-      if (!porCiudad[k]) { porCiudad[k] = { ciudad: p.ciudad, pais: p.pais, precision: p.precision, lat: p.lat, lng: p.lng, peleadores: [] }; ciudades.push(porCiudad[k]); }
-      porCiudad[k].peleadores.push(p);
-      cuentaDiv[p.division] = (cuentaDiv[p.division] || 0) + 1;
-      cuentaPais[p.pais] = (cuentaPais[p.pais] || 0) + 1;
-    });
-    ciudades.forEach(function (c) { c.peleadores.sort(function (a, b) { return ORDEN_DIV.indexOf(a.division) - ORDEN_DIV.indexOf(b.division) || a.nombre.localeCompare(b.nombre, 'es'); }); });
-
-    ORDEN_DIV.filter(function (d) { return cuentaDiv[d]; }).forEach(function (d) {
-      selDiv.add(new Option(d + ' (' + cuentaDiv[d] + ')', d));
-    });
-    Object.keys(cuentaPais).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (pais) {
-      selPais.add(new Option(pais + ' (' + cuentaPais[pais] + ')', pais));
-    });
-
-    render(false);
-  }).catch(function (err) {
-    console.warn('Mapa UFC: no se pudieron cargar los datos', err);
-    $('ufc-error').classList.remove('hidden');
-  });
-})();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="/assets/js/mapa-ufc.js?v={{ site.time | date: '%s' }}" defer></script>
