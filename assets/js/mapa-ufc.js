@@ -24,7 +24,7 @@
     { nombre: 'Oceanía', lon: 145, lat: -27 }
   ];
   var ATLAS = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/';
-  var K_MIN = 1, K_MAX = 9;
+  var K_MIN = 1, K_MAX = 60;   // a 60× se separan ciudades vecinas (Río, São Paulo, Daguestán)
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var canvas = $('ufc-canvas'), ctx = canvas.getContext('2d');
@@ -44,6 +44,7 @@
   var transicion = null;
   var visibles = [];                          // puntos dibujados en el último cuadro
   var seleccion = null, destacado = null, hover = null;
+  var fondo = document.createElement('canvas'), claveFondo = '';   // capa de esfera y continentes
 
   /* Datos ------------------------------------------------------------------ */
   var peleadores = [], ciudades = [], porCiudad = {};
@@ -90,13 +91,14 @@
   }
 
   // Escala de los puntos según el tamaño del globo y el acercamiento
-  function escalaPuntos() { return clamp(R / 270, 0.62, 1.25) * Math.min(1.7, 1 + (k - 1) * 0.15); }
+  // Tamaño fijo en pantalla: depende del tamaño del globo, no del acercamiento
+  function escalaPuntos() { return clamp(R / 270, 0.62, 1.25); }
   function radioPunto(n) { return (2 + Math.sqrt(n) * 1.15) * escalaPuntos(); }
 
   function dibujar() {
     if (!W) return;
     var cx = W / 2, cy = H / 2, rr = R * k;
-    proj.scale(rr).translate([cx, cy]).rotate(rot);
+    proj.scale(rr).translate([cx, cy]).rotate(rot).clipExtent([[0, 0], [W, H]]);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
@@ -116,28 +118,40 @@
     ctx.arc(cx, cy, lente - 3, 0, 2 * Math.PI);
     ctx.clip();
 
-    // Esfera: casi negra, con un brillo mínimo para intuir el borde
-    var gEsfera = ctx.createRadialGradient(cx - rr * 0.35, cy - rr * 0.4, rr * 0.1, cx, cy, rr);
-    gEsfera.addColorStop(0, 'rgba(255,255,255,0.035)');
-    gEsfera.addColorStop(1, 'rgba(255,255,255,0.005)');
-    ctx.beginPath();
-    path({ type: 'Sphere' });
-    ctx.fillStyle = gEsfera;
-    ctx.fill();
-
-    // Continentes con luz lateral desde arriba a la izquierda
-    var tierra = (!moviendo && !girando && !transicion && tierraAlta) || tierraBaja;
-    if (tierra) {
-      var gTierra = ctx.createRadialGradient(cx - rr * 0.5, cy - rr * 0.55, 0, cx - rr * 0.2, cy - rr * 0.2, rr * 1.45);
-      gTierra.addColorStop(0, '#6a6e75');
-      gTierra.addColorStop(0.4, '#3d4045');
-      gTierra.addColorStop(0.75, '#212326');
-      gTierra.addColorStop(1, '#0e0f10');
-      ctx.beginPath();
-      path(tierra);
-      ctx.fillStyle = gTierra;
-      ctx.fill();
+    // Esfera y continentes van a un canvas aparte: el contorno fino (50m) es caro,
+    // así que solo se vuelve a trazar cuando cambia la vista, no al pasar sobre un punto.
+    // el contorno fino solo cuando el globo está quieto y se ve grande (en globos chicos 110m basta)
+    var tierra = (!moviendo && !girando && !transicion && rr > 420 && tierraAlta) || tierraBaja;
+    var clave = [rot[0], rot[1], k, W, dpr, tierra === tierraAlta ? 'a' : tierra ? 'b' : '-'].join('|');
+    if (clave !== claveFondo) {
+      claveFondo = clave;
+      fondo.width = canvas.width;
+      fondo.height = canvas.height;
+      var fctx = fondo.getContext('2d');
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var fpath = d3.geoPath(proj, fctx);
+      // Esfera: casi negra, con un brillo mínimo para intuir el borde
+      var gEsfera = fctx.createRadialGradient(cx - rr * 0.35, cy - rr * 0.4, rr * 0.1, cx, cy, rr);
+      gEsfera.addColorStop(0, 'rgba(255,255,255,0.035)');
+      gEsfera.addColorStop(1, 'rgba(255,255,255,0.005)');
+      fctx.beginPath();
+      fpath({ type: 'Sphere' });
+      fctx.fillStyle = gEsfera;
+      fctx.fill();
+      // Continentes con luz lateral desde arriba a la izquierda
+      if (tierra) {
+        var gTierra = fctx.createRadialGradient(cx - rr * 0.5, cy - rr * 0.55, 0, cx - rr * 0.2, cy - rr * 0.2, rr * 1.45);
+        gTierra.addColorStop(0, '#6a6e75');
+        gTierra.addColorStop(0.4, '#3d4045');
+        gTierra.addColorStop(0.75, '#212326');
+        gTierra.addColorStop(1, '#0e0f10');
+        fctx.beginPath();
+        fpath(tierra);
+        fctx.fillStyle = gTierra;
+        fctx.fill();
+      }
     }
+    ctx.drawImage(fondo, 0, 0, W, H);
 
     // Puntos
     var centro = [-rot[0], -rot[1]];
@@ -206,16 +220,18 @@
     var k1 = kDestino == null ? k : clamp(kDestino, K_MIN, K_MAX);
     if (reducido) { rot = r1; k = k1; transicion = null; pedirDibujo(); return; }
     var dist = Math.hypot(r1[0] - r0[0], r1[1] - r0[1]);
-    transicion = { t0: performance.now(), dur: clamp(650 + dist * 5, 700, 1600), r0: r0, r1: r1, k0: k0, k1: k1 };
+    transicion = { t0: performance.now(), dur: clamp(650 + dist * 5 + Math.abs(Math.log(k1 / k0)) * 160, 700, 1900), r0: r0, r1: r1, k0: k0, k1: k1 };
     pedirDibujo();
   }
   function avanzarTransicion(t) {
     var tr = transicion, u = clamp((t - tr.t0) / tr.dur, 0, 1), e = d3.easeCubicInOut(u);
     rot = [tr.r0[0] + (tr.r1[0] - tr.r0[0]) * e, tr.r0[1] + (tr.r1[1] - tr.r0[1]) * e, 0];
-    // al recorrer distancias largas se aleja un poco a medio camino
-    var arco = Math.sin(Math.PI * e) * Math.min(0.35, Math.abs(tr.r1[0] - tr.r0[0]) / 400) * Math.max(tr.k0, tr.k1);
-    k = tr.k0 + (tr.k1 - tr.k0) * e - arco;
-    k = clamp(k, K_MIN * 0.85, K_MAX);
+    // escala geométrica (de 1× a 60× se ve parejo) y, en trayectos largos, se aleja a medio camino
+    var kGeo = tr.k0 * Math.pow(tr.k1 / tr.k0, e);
+    var dist = Math.abs(tr.r1[0] - tr.r0[0]) + Math.abs(tr.r1[1] - tr.r0[1]);
+    var lejos = Math.min(1, dist / 90);
+    var baja = Math.sin(Math.PI * e) * (lejos * Math.log(Math.max(tr.k0, tr.k1)) + 0.3 * lejos);
+    k = clamp(kGeo * Math.exp(-baja), K_MIN * 0.85, K_MAX);
     marcarMovimiento();
     if (u >= 1) { transicion = null; k = tr.k1; }
   }
@@ -304,8 +320,8 @@
     if (usado) { e.preventDefault(); detenerGiro(); limpiarRegion(); marcarMovimiento(); pedirDibujo(); }
   });
 
-  $('ufc-zoom-mas').addEventListener('click', function () { zoomPor(1.5); });
-  $('ufc-zoom-menos').addEventListener('click', function () { zoomPor(1 / 1.5); });
+  $('ufc-zoom-mas').addEventListener('click', function () { zoomPor(2); });
+  $('ufc-zoom-menos').addEventListener('click', function () { zoomPor(1 / 2); });
 
   function buscarPunto(x, y, holgura) {
     var mejor = null, md = Infinity;
@@ -388,7 +404,7 @@
     ficha.hidden = false;
     var li = ficha.querySelector('.is-destacado');
     if (li) { var ul = li.parentNode; ul.scrollTop = Math.max(0, li.offsetTop - ul.offsetTop - ul.clientHeight / 2 + li.offsetHeight / 2); }
-    if (girar) irA(c.coord[0], c.coord[1], Math.max(k, 2.6));
+    if (girar) irA(c.coord[0], c.coord[1], Math.max(k, 6));
     else { detenerGiro(); pedirDibujo(); }
     // que el encabezado de la ficha quede a la vista (en escritorio el globo es sticky y no se pierde)
     var r = ficha.getBoundingClientRect();
@@ -436,7 +452,7 @@
     var cen = d3.geoCentroid(mp);
     var lejos = 0;
     pts.forEach(function (p) { lejos = Math.max(lejos, d3.geoDistance(p, cen)); });
-    irA(cen[0], cen[1], clamp(0.75 / Math.max(lejos, 0.08), 1, 6));
+    irA(cen[0], cen[1], clamp(0.75 / Math.max(lejos, 0.01), 1, 30));
   }
 
   selDiv.addEventListener('change', aplicar);
